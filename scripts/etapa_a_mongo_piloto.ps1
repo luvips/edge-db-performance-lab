@@ -8,7 +8,7 @@
 # y ENTRE corridas la Pi descansa SIN carga hasta bajar a -RestoTempC (46 C) o hasta el tope -RestoMaxS (150 s); se registra la temperatura real.
 # NOTA: -OpTimeoutMs 10000 es SOLO del piloto (el runner exige un valor); el definitivo se fija con las latencias medidas.
 # NOTA: el monitor de la Pi (5 s) queda activo como parada de seguridad; su sobrecarga NO esta medida y forma parte de la condicion.
-param([int]$Size = 10000, [int]$Reps = 3, [int]$RepInicial = 1, [int]$OpTimeoutMs = 10000, [string]$DeviceId = "rpi-zero2w-01", [int]$MeasureS = 60, [int]$CooldownS = 10,
+param([int]$Size = 10000, [int]$Reps = 3, [int]$RepInicial = 1, [string[]]$Consultas = @("Q1", "Q2"), [int]$OpTimeoutMs = 10000, [string]$DeviceId = "rpi-zero2w-01", [int]$MeasureS = 60, [int]$CooldownS = 10,
       [double]$RestoTempC = 46, [int]$RestoMaxS = 150, [string]$Etiqueta = "final", [switch]$SaltarInstalacion, [switch]$IgnorarUSB)
 $ErrorActionPreference = "Continue"
 $repo = Split-Path -Parent $PSScriptRoot
@@ -24,7 +24,7 @@ $out = Join-Path $outDir "A_mongo_${Etiqueta}_${Size}_salida.txt"
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 "" | Out-File -FilePath $out -Encoding utf8
 function Log($t) { $t | Out-File -FilePath $out -Append -Encoding utf8; Write-Host $t }
-function Pi($cmd) { ssh -o BatchMode=yes $pi $cmd 2>&1 | ForEach-Object { ("$_" -replace "`r", "") } }
+function Pi($cmd) { ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=3 $pi $cmd 2>&1 | ForEach-Object { ("$_" -replace "`r", "") } }
 function EsperarReposo {
     $t0 = Get-Date
     while ($true) {
@@ -79,7 +79,7 @@ if ($LASTEXITCODE -ne 0) { Salir "La carga/validacion NO paso. No se corre el pi
 
 Log "== $(Get-Date -Format o) PASO 5: piloto Q1 y Q2 x $Reps repeticiones (1 cliente, size $Size, timeout de piloto $OpTimeoutMs ms) =="
 $fallo = $false
-foreach ($q in @("Q1", "Q2")) {
+foreach ($q in $Consultas) {
     for ($r = $RepInicial; $r -le $Reps; $r++) {
         EsperarReposo
         Log "-- $(Get-Date -Format o) corrida $q r$r (measure $MeasureS s, cooldown $CooldownS s) --"
