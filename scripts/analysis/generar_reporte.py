@@ -70,3 +70,44 @@ for q, mk in (("Q1", "o"), ("Q2", "s")):
 ax.set_xlabel("temperatura máx. (°C)"); ax.set_ylabel("qps (mediana)"); ax.set_title("Throughput vs. temperatura")
 plt.tight_layout(); plt.savefig(out/"fig_qps_temp.pdf")
 print("ok", len(rows), "celdas FINAL")
+
+# ---- tablas adicionales (percentiles, escalado, reposo vs carga) ----
+P = []
+P.append(r"\begin{tabular}{llrrrrrrr}\toprule")
+P.append(r"Consulta & Motor & Docs & $n$ & p50 & p95 & p99 & p95/p50 & Ops/ventana\\\midrule")
+for q in ("Q1", "Q2"):
+    for d in (10000, 50000):
+        for m in M:
+            r = get(m, q, d)
+            rat = "--" if r is None else f"{float(r['p95_ms_mediana'])/float(r['p50_ms_mediana']):.2f}"
+            P.append(f"{q} & {M[m].split()[0]} & {d} & {nrep(r)} & {cell(r,'p50_ms_mediana',0)} & {cell(r,'p95_ms_mediana',0)} & {cell(r,'p99_ms_mediana',0)} & {rat} & {cell(r,'ops_ventana_mediana',0)}\\\\")
+    P.append(r"\midrule")
+P[-1] = r"\bottomrule\end{tabular}"
+(out/"tabla_percentiles.tex").write_text("\n".join(P), encoding="utf-8")
+
+S = []
+S.append(r"\begin{tabular}{llrrrrr}\toprule")
+S.append(r"Consulta & Motor & ms por 1\,000 docs (10k) & ms por 1\,000 docs (50k) & p50 $\times$ & p95 $\times$ & qps $\times$\\\midrule")
+for q in ("Q1", "Q2"):
+    for m in M:
+        a, b = get(m, q, 10000), get(m, q, 50000)
+        if a and b:
+            S.append(f"{q} & {M[m].split()[0]} & {float(a['p50_ms_mediana'])/10:.0f} & {float(b['p50_ms_mediana'])/50:.0f} & {float(b['p50_ms_mediana'])/float(a['p50_ms_mediana']):.2f} & {float(b['p95_ms_mediana'])/float(a['p95_ms_mediana']):.2f} & {float(b['qps_mediana'])/float(a['qps_mediana']):.2f}\\\\")
+    S.append(r"\midrule")
+S[-1] = r"\bottomrule\end{tabular}"
+(out/"tabla_escalado.tex").write_text("\n".join(S), encoding="utf-8")
+
+tmax = max(float(r["temp_max_c_max"]) for r in rows)
+memmin = min(float(r["mem_disp_min_mb_min"]) for r in rows)
+cpus = [float(r["cpu_media_pct_mediana"]) for r in rows]
+c = lambda x, nd=1: f"{x:.{nd}f}".replace(".", ",")
+E = [r"\begin{tabular}{lrr}\toprule",
+     r"Variable & Reposo (600 s, sin motores) & Bajo carga (corridas finales)\\\midrule",
+     "Temperatura (°C) & 38,6--41,3 & máx. " + c(tmax) + r"\\",
+     "CPU ocupada media (\\%) & 2,2 & " + c(min(cpus)) + "--" + c(max(cpus)) + r"\\",
+     "RAM disponible (MB) & 267--274 & mín. " + c(memmin, 0) + r"\\",
+     r"\textit{throttling} & 0x0 & sin eventos\\",
+     "Margen al límite de 85 °C & $\\approx$44 & $\\approx$" + c(85 - tmax, 0) + r"\\",
+     r"\bottomrule\end{tabular}"]
+(out/"tabla_reposo_carga.tex").write_text("\n".join(E), encoding="utf-8")
+print("tmax", tmax, "memmin", memmin)
