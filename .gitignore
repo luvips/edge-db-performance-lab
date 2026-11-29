@@ -6,3 +6,18 @@ __pycache__/
 *.egg-info/
 # Dataset maestro: reproducible desde la semilla; se versiona el manifiesto (hashes), no el JSONL
 dataset/*.jsonl
+# Duplicados y compilados del reporte (se versiona reporte.tex, tablas, figuras y el PDF final)
+reporte/reporte_detallado.*
+reporte/reporte_overleaf.zip
+reporte/*.aux
+reporte/*.log
+reporte/*.fls
+reporte/*.fdb_latexmk
+reporte/*.out
+reporte/*.synctex.gz
+# Configuracion local de herramientas
+.claude/settings/
+.claude/settings.local.json
+# Material del curso que no es propio (se cita por nombre y version)
+*Playbook*.pdf
+Claude outputs/
