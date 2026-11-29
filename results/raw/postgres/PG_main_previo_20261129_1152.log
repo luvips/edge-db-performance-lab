@@ -1,0 +1,36 @@
+2026-11-28 21:01:47.014 CST [135462] LOG:  starting PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-28 21:01:47.017 CST [135462] LOG:  listening on IPv6 address "::1", port 5432
+2026-11-28 21:01:47.017 CST [135462] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-11-28 21:01:47.023 CST [135462] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-28 21:01:47.043 CST [135465] LOG:  database system was shut down at 2026-11-28 21:01:34 CST
+2026-11-28 21:01:47.124 CST [135462] LOG:  database system is ready to accept connections
+2026-11-28 21:02:08.243 CST [135462] LOG:  received fast shutdown request
+2026-11-28 21:02:08.254 CST [135462] LOG:  aborting any active transactions
+2026-11-28 21:02:08.268 CST [135462] LOG:  background worker "logical replication launcher" (PID 135468) exited with exit code 1
+2026-11-28 21:02:08.269 CST [135463] LOG:  shutting down
+2026-11-28 21:02:08.276 CST [135463] LOG:  checkpoint starting: shutdown immediate
+2026-11-28 21:02:08.325 CST [135463] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.005 s, total=0.056 s; sync files=2, longest=0.003 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/1500CF8, redo lsn=0/1500CF8
+2026-11-28 21:02:08.346 CST [135462] LOG:  database system is shut down
+2026-11-28 21:02:09.103 CST [135520] LOG:  starting PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-28 21:02:09.107 CST [135520] LOG:  listening on IPv6 address "::1", port 5432
+2026-11-28 21:02:09.107 CST [135520] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-11-28 21:02:09.114 CST [135520] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-28 21:02:09.139 CST [135523] LOG:  database system was shut down at 2026-11-28 21:02:08 CST
+2026-11-28 21:02:09.180 CST [135520] LOG:  database system is ready to accept connections
+2026-11-28 21:07:09.237 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 21:10:35.428 CST [135521] LOG:  checkpoint complete: wrote 2044 buffers (25.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=206.144 s, sync=0.017 s, total=206.192 s; sync files=322, longest=0.014 s, average=0.001 s; distance=13031 kB, estimate=13031 kB; lsn=0/21BAA58, redo lsn=0/21BA9C8
+2026-11-28 21:37:09.246 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 21:41:19.785 CST [135521] LOG:  checkpoint complete: wrote 2389 buffers (29.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=247.336 s, sync=1.748 s, total=250.540 s; sync files=41, longest=1.555 s, average=0.043 s; distance=42397 kB, estimate=42397 kB; lsn=0/4B220A8, redo lsn=0/4B22018
+2026-11-28 22:07:10.256 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 22:10:29.701 CST [135521] LOG:  checkpoint complete: wrote 1895 buffers (23.1%); 0 WAL file(s) added, 0 removed, 3 recycled; write=198.213 s, sync=1.141 s, total=199.447 s; sync files=40, longest=1.131 s, average=0.029 s; distance=42412 kB, estimate=42412 kB; lsn=0/748D150, redo lsn=0/748D0C0
+2026-11-28 22:42:11.404 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 22:45:55.398 CST [135521] LOG:  checkpoint complete: wrote 2231 buffers (27.2%); 0 WAL file(s) added, 0 removed, 1 recycled; write=223.854 s, sync=0.016 s, total=223.996 s; sync files=38, longest=0.015 s, average=0.001 s; distance=21325 kB, estimate=40303 kB; lsn=0/8960890, redo lsn=0/8960800
+2026-11-28 23:07:11.820 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 23:08:10.232 CST [135521] LOG:  checkpoint complete: wrote 583 buffers (7.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=58.371 s, sync=0.009 s, total=58.412 s; sync files=39, longest=0.009 s, average=0.001 s; distance=4452 kB, estimate=36718 kB; lsn=0/8DB9AE0, redo lsn=0/8DB9A50
+2026-11-29 00:29:25.026 CST [135520] LOG:  received fast shutdown request
+2026-11-29 00:29:25.038 CST [135520] LOG:  aborting any active transactions
+2026-11-29 00:29:25.057 CST [135520] LOG:  background worker "logical replication launcher" (PID 135526) exited with exit code 1
+2026-11-29 00:29:25.061 CST [135521] LOG:  shutting down
+2026-11-29 00:29:25.068 CST [135521] LOG:  checkpoint starting: shutdown immediate
+2026-11-29 00:29:25.098 CST [135521] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.001 s, total=0.037 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=33046 kB; lsn=0/8DB9B90, redo lsn=0/8DB9B90
+2026-11-29 00:29:25.152 CST [135520] LOG:  database system is shut down

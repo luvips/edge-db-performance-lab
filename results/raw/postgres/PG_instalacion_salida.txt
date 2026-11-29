@@ -45,3 +45,37 @@ localhost
 SERVICIO_AL_ARRANQUE: enabled
 Mem:             415         168         139          21         185         246
 FIN_INSTALACION
+ANTES:
+sin_paquetes_postgres
+Mem:             415         155         246           3          69         259
+/dev/mmcblk0p2   57G  2.5G   52G   5% /
+Hit:4 http://archive.raspberrypi.com/debian trixie InRelease
+Reading package lists...
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+Setting up postgresql (17+278+deb13u1) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+rpt1+deb13u4) ...
+PAQUETES_INSTALADOS:
+libpq5:arm64 17.12-0+deb13u1
+postgresql 17+278+deb13u1
+postgresql-17 17.12-0+deb13u1
+postgresql-client-17 17.12-0+deb13u1
+postgresql-client-common 278+deb13u1
+postgresql-common 278+deb13u1
+postgresql-common-dev 278+deb13u1
+CLUSTERS:
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+CREATE ROLE
+CREATE DATABASE
+AJUSTES_ACTIVOS:
+17.12 (Debian 17.12-0+deb13u1)
+64MB
+4MB
+20
+localhost
+SERVICIO_AL_ARRANQUE: enabled
+Mem:             415         167         137          20         185         248
+FIN_INSTALACION

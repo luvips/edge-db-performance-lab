@@ -1,0 +1,94 @@
+﻿== 2026-11-29T11:52:11.0783580-06:00 EXPERIMENTO COMPLETO (preset Reanudar, dryrun=False) ==
+ok: sin USB gadget
+ok: SSH por clave
+ok: python edgebench
+Estado Pi: temp=temp=40.8'C throttled=throttled=0x0 | Mem:             415         167         107          26         222         247 | /dev/mmcblk0p2   57G  2.6G   52G   5% / | 17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+Residuos previos en la Pi (esperado: vacio/0): bash: line 1: postgres: command not found | 0 | /home/edgelab/trials
+
+PLAN:
+  pg      5000 docs  r5-r5  Q2  ~7 min
+  pg     25000 docs  r4-r5  Q1+Q2  ~21 min
+  pg     50000 docs  r1-r2  Q2  ~15 min
+Duracion estimada total: ~1 h (incluye instalacion y limpieza de cada motor).
+ok: sudo no interactivo
+
+######## 2026-11-29T12:19:03.0539456-06:00 FASE POSTGRESQL ########
+PostgreSQL ya instalado: se omite la instalacion y se usa artifacts\pg\dsn.txt
+
+##### 2026-11-29T12:19:04.0533924-06:00 PASO: PostgreSQL 5000 r5-r5 (limite 26 min) #####
+
+##### 2026-11-29T12:21:50.6726719-06:00 PASO: PostgreSQL 25000 r4-r5 (limite 49 min) #####
+
+##### 2026-11-29T12:42:09.1806350-06:00 PASO: PostgreSQL 50000 r1-r2 (limite 39 min) #####
+
+== 2026-11-29T12:55:23.9849353-06:00 Limpieza de PostgreSQL ==
+respaldo: PG_main_previo_20261129_1152.log
+respaldo: PG_feas_monitor_previo_20261129_1152.csv
+respaldo: PG_limpieza_salida_previo_20261129_1152.txt
+sin_postgres_tras_detener
+1b80013b160193af6b777d45fd7dbc84249a694b7248006bc02f2ae943d6ffb6  evidencia_PG.tgz
+hash paquete remoto=1b80013b160193af6b777d45fd7dbc84249a694b7248006bc02f2ae943d6ffb6 local=1b80013b160193af6b777d45fd7dbc84249a694b7248006bc02f2ae943d6ffb6
+Evidencia de PostgreSQL copiada y verificada.
+Removed '/etc/systemd/system/multi-user.target.wants/postgresql.service'.
+PURGA_APT_ULTIMAS:
+Purging configuration files for postgresql-common (278+deb13u1) ...
+dpkg: warning: while removing postgresql-common, directory '/etc/postgresql' not empty so not removed
+Purging configuration files for postgresql (17+278+deb13u1) ...
+Purging configuration files for postgresql-common-dev (278+deb13u1) ...
+VERIFICACION:
+sin_procesos_postgres
+puerto_5432_libre
+sin_paquetes_postgres_ni_libpq
+RESTO: ls: cannot access '/etc/postgresql': No such file or directory
+RESTO: ls: cannot access '/var/lib/postgresql': No such file or directory
+RESTO: ls: cannot access '/var/log/postgresql': No such file or directory
+RESTO: ls: cannot access '/home/***/trials': No such file or directory
+/dev/mmcblk0p2   57G  2.5G   52G   5% /
+Mem:             415         136         198           0         135         278
+ok: PostgreSQL limpio
+
+== 2026-11-29T12:56:30.4458066-06:00 Resumen de corridas ==
+# Resumen de corridas medidas
+
+Generado por scripts/analysis/resumen_corridas.py desde results/raw/runs.csv. Solo corridas completed con validacion pass.
+n = repeticiones validas. Se reporta mediana y rango intercuartilico [IQR] (como pide el playbook) mas min-max; con n pequeno el IQR es solo descriptivo y NO hay intervalos de confianza. ops_ventana = operaciones dentro de la ventana de medicion (p99 poco fiable con pocas).
+
+## FINAL (cooldown 10 s + reposo)
+
+| Motor | Consulta | Docs | n | qps mediana [IQR] | p50 ms mediana | p95 ms mediana [IQR] (min-max) | ops/ventana | temp max C | CPU media % | RAM disp. min MB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mongodb 7.3.4 | Q1 | 1000 | 5 | 12.317 [0.217] | 78.094 | 95.399 [2.612] (88.553-103.09) | 742.2 | 49.4 | 25.397 | 239.746 |
+| mongodb 7.3.4 | Q1 | 5000 | 5 | 2.883 [0.017] | 333.789 | 409.387 [1.451] (394.748-412.227) | 172.6 | 49.9 | 26.454 | 230.035 |
+| mongodb 7.3.4 | Q1 | 10000 | 5 | 1.533 [0.017] | 642.624 | 673.441 [14.971] (653.431-678.526) | 91.8 | 51.5 | 28.998 | 134.93 |
+| mongodb 7.3.4 | Q1 | 25000 | 5 | 0.625 [0.0] | 1574.552 | 1598.633 [7.176] (1585.646-1599.492) | 74.8 | 51.5 | 28.478 | 204.137 |
+| mongodb 7.3.4 | Q1 | 50000 | 5 | 0.313 [0.0] | 3142.058 | 3159.965 [15.057] (3152.509-3174.486) | 47.0 | 52.6 | 28.612 | 140.035 |
+| mongodb 7.3.4 | Q2 | 1000 | 5 | 27.033 [0.666] | 34.177 | 58.839 [0.86] (51.28-58.941) | 1618.4 | 48.3 | 17.325 | 237.16 |
+| mongodb 7.3.4 | Q2 | 5000 | 5 | 8.517 [0.216] | 113.371 | 140.684 [2.387] (130.358-141.816) | 517.8 | 49.9 | 21.198 | 225.438 |
+| mongodb 7.3.4 | Q2 | 10000 | 5 | 5.933 [0.35] | 161.738 | 205.035 [37.542] (198.646-270.682) | 349.0 | 50.5 | 23.829 | 135.863 |
+| mongodb 7.3.4 | Q2 | 25000 | 5 | 3.308 [0.025] | 297.708 | 329.63 [2.823] (316.603-336.917) | 396.6 | 51.5 | 26.045 | 202.727 |
+| mongodb 7.3.4 | Q2 | 50000 | 5 | 1.84 [0.087] | 524.992 | 616.612 [97.197] (550.415-691.585) | 278.2 | 52.6 | 26.42 | 137.918 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q1 | 1000 | 5 | 10.35 [0.1] | 93.81 | 120.797 [1.683] (111.931-123.814) | 622.6 | 48.3 | 19.745 | 238.73 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q1 | 5000 | 5 | 3.183 [0.017] | 310.966 | 330.245 [2.373] (329.32-343.294) | 190.4 | 50.5 | 26.57 | 213.051 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q1 | 10000 | 5 | 1.6 [0.017] | 610.52 | 640.944 [7.133] (633.599-672.847) | 96.4 | 52.1 | 31.722 | 224.141 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q1 | 25000 | 5 | 0.6 [0.008] | 1613.208 | 1657.149 [15.815] (1651.261-1689.129) | 72.0 | 56.4 | 34.605 | 179.277 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q1 | 50000 | 5 | 0.273 [0.007] | 3282.81 | 4639.876 [370.877] (3986.753-4752.541) | 41.4 | 55.3 | 32.65 | 175.191 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q2 | 1000 | 5 | 28.666 [1.3] | 31.715 | 59.405 [2.657] (56.606-61.415) | 1686.2 | 46.2 | 12.585 | 239.32 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q2 | 5000 | 5 | 11.366 [0.767] | 83.692 | 115.718 [17.393] (100.136-119.865) | 687.4 | 48.9 | 19.26 | 213.055 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q2 | 10000 | 5 | 7.583 [0.017] | 126.885 | 159.883 [11.864] (146.152-186.236) | 453.2 | 49.9 | 22.888 | 231.617 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q2 | 25000 | 5 | 4.0 [0.033] | 246.315 | 276.785 [4.518] (274.25-281.224) | 480.2 | 53.7 | 26.047 | 213.703 |
+| postgresql_jsonb 17.12 (Debian 17.12-0+deb13u1) | Q2 | 50000 | 5 | 2.267 [0.013] | 438.146 | 473.797 [9.09] (465.387-477.995) | 339.6 | 54.8 | 27.473 | 203.25 |
+
+## PILOTO (cooldown 120 s, sin reposo)
+
+| Motor | Consulta | Docs | n | qps mediana [IQR] | p50 ms mediana | p95 ms mediana [IQR] (min-max) | ops/ventana | temp max C | CPU media % | RAM disp. min MB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mongodb 7.3.4 | Q1 | 10000 | 3 | 1.533 [0.0] | 642.443 | 662.923 [7.86] (657.279-672.999) | 92.0 | 54.2 | 29.853 | 183.492 |
+| mongodb 7.3.4 | Q2 | 10000 | 3 | 5.667 [0.042] | 163.583 | 233.663 [7.705] (220.676-236.085) | 341.667 | 53.7 | 24.448 | 182.004 |
+
+## Corridas excluidas (no completed o validacion no pass)
+
+- ninguna
+
+
+##### 2026-11-29T12:56:30.7588115-06:00 EXPERIMENTO COMPLETO TERMINADO. Registro: C:\Users\luvia\edge-db\results\raw\pilot\experimento_completo_20261129_1152.txt #####
+Siguiente: git status, revisar results/ y documentar en DEV-004 que estas celdas vienen de otra sesion (motores reinstalados).

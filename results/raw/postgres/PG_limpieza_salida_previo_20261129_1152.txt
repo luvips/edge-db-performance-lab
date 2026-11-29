@@ -1,0 +1,39 @@
+﻿
+== 2026-11-29T00:30:08.0526665-06:00 PASO 1: detener el cluster y empaquetar log + monitor ==
+sin_postgres_tras_detener
+4685c76802a5e906939dfaf7390ae43af6dcd7e517afe7ade484a18744046209  /home/edgelab/evidencia_PG.tgz
+== 2026-11-29T00:30:11.0110638-06:00 PASO 2: copiar al PC y verificar ==
+hash paquete remoto=4685c76802a5e906939dfaf7390ae43af6dcd7e517afe7ade484a18744046209 local=4685c76802a5e906939dfaf7390ae43af6dcd7e517afe7ade484a18744046209
+Evidencia copiada: PG_main.log, PG_feas_monitor.csv
+== 2026-11-29T00:30:11.8426374-06:00 PASO 3: purgar PostgreSQL y verificar ==
+Removed '/etc/systemd/system/multi-user.target.wants/postgresql.service'.
+PURGA_APT_ULTIMAS:
+
+
+dpkg: warning: while removing postgresql-common, directory '/etc/postgresql' not empty so not removed
+
+Purging configuration files for postgresql (17+278+deb13u1) ...
+
+Purging configuration files for postgresql-common-dev (278+deb13u1) ...
+
+VERIFICACION:
+sin_procesos_postgres
+puerto_5432_libre
+  system-postgresql.slice                                                                                                   loaded    active   active    Slice /system/postgresql
+sin_paquetes_postgres_ni_libpq
+RESTO: ls: cannot access '/etc/postgresql': No such file or directory
+RESTO: ls: cannot access '/var/lib/postgresql': No such file or directory
+RESTO: ls: cannot access '/var/log/postgresql': No such file or directory
+RESTO: ls: cannot access '/home/edgelab/trials': No such file or directory
+uid=102(postgres) gid=106(postgres) groups=106(postgres),105(ssl-cert)
+AUTOREMOVE_SIMULADO:
+Remv libipc-run-perl [20231003.0-2]
+Remv libio-pty-perl [1:1.20-1+b3]
+Remv libjson-perl [4.10000-1]
+Remv libllvm19 [1:19.1.7-3+b1]
+Remv libxslt1.1 [1.1.35-1.2+deb13u3]
+Remv libz3-4 [4.13.3-1]
+Remv ssl-cert [1.1.3]
+/dev/mmcblk0p2   57G  2.5G   52G   5% /
+Mem:             415         140         201           1         128         275
+== FIN. Salida guardada en C:\Users\luvia\edge-db\results\raw\postgres\PG_limpieza_salida.txt ==

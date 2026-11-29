@@ -1,0 +1,84 @@
+﻿== 2026-11-29T00:34:57.3218396-06:00 EXPERIMENTO COMPLETO (preset Faltantes, dryrun=False) ==
+ok: sin USB gadget
+ok: SSH por clave
+ok: hash del tarball de MongoDB
+ok: python edgebench
+Estado Pi: temp=temp=38.6'C throttled=throttled=0x0 | Mem:             415         136         198           1         135         278 | /dev/mmcblk0p2   57G  2.5G   52G   5% /
+Residuos previos en la Pi (esperado: vacio/0): bash: line 1: postgres: command not found | 0
+
+PLAN:
+  mongo   1000 docs  r1-r5  Q1+Q2  ~28 min
+  mongo   5000 docs  r1-r5  Q1+Q2  ~29 min
+  mongo  25000 docs  r1-r5  Q1+Q2  ~46 min
+  mongo  50000 docs  r4-r5  Q1+Q2  ~26 min
+  pg      1000 docs  r1-r5  Q1+Q2  ~28 min
+  pg      5000 docs  r4-r5  Q1+Q2  ~14 min
+  pg     25000 docs  r4-r5  Q1+Q2  ~21 min
+  pg     50000 docs  r1-r2  Q2  ~15 min
+Duracion estimada total: ~4.1 h (incluye instalacion y limpieza de cada motor).
+ok: sudo no interactivo
+
+######## 2026-11-29T00:35:51.5000732-06:00 FASE MONGODB ########
+
+##### 2026-11-29T00:35:53.0459585-06:00 PASO: MongoDB 1000 r1-r5 (limite 60 min) #####
+
+##### 2026-11-29T00:56:30.1649886-06:00 PASO: MongoDB 5000 r1-r5 (limite 61 min) #####
+
+##### 2026-11-29T01:19:36.0483624-06:00 PASO: MongoDB 25000 r1-r5 (limite 89 min) #####
+
+##### 2026-11-29T01:56:56.8845906-06:00 PASO: MongoDB 50000 r4-r5 (limite 57 min) #####
+
+== 2026-11-29T02:14:49.6484243-06:00 Limpieza de MongoDB ==
+respaldo: A_mongod_final_previo_20261129_0034.log
+respaldo: A_feas_monitor_previo_20261129_0034.csv
+respaldo: A_limpieza_salida_previo_20261129_0034.txt
+
+##### 2026-11-29T02:14:49.7219834-06:00 PASO: Limpieza MongoDB (limite 15 min) #####
+ok: MongoDB limpio
+
+######## 2026-11-29T02:15:58.5796716-06:00 FASE POSTGRESQL ########
+respaldo: PG_instalacion_salida_previo_20261129_0034.txt
+== 2026-11-29T02:15:58.6388072-06:00 Instalando PostgreSQL (apt) ==
+ANTES:
+sin_paquetes_postgres
+Mem:             415         155         246           3          69         259
+/dev/mmcblk0p2   57G  2.5G   52G   5% /
+Hit:4 http://archive.raspberrypi.com/debian trixie InRelease
+Reading package lists...
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+Setting up postgresql (17+278+deb13u1) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+rpt1+deb13u4) ...
+PAQUETES_INSTALADOS:
+libpq5:arm64 17.12-0+deb13u1
+postgresql 17+278+deb13u1
+postgresql-17 17.12-0+deb13u1
+postgresql-client-17 17.12-0+deb13u1
+postgresql-client-common 278+deb13u1
+postgresql-common 278+deb13u1
+postgresql-common-dev 278+deb13u1
+CLUSTERS:
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+CREATE ROLE
+CREATE DATABASE
+AJUSTES_ACTIVOS:
+17.12 (Debian 17.12-0+deb13u1)
+64MB
+4MB
+20
+localhost
+SERVICIO_AL_ARRANQUE: enabled
+Mem:             415         167         137          20         185         248
+FIN_INSTALACION
+ok: PostgreSQL instalado
+
+##### 2026-11-29T02:18:32.8720923-06:00 PASO: PostgreSQL 1000 r1-r5 (limite 60 min) #####
+
+##### 2026-11-29T02:38:11.6505397-06:00 PASO: PostgreSQL 5000 r4-r5 (limite 37 min) #####
+TIEMPO LIMITE superado en 'PostgreSQL 5000 r4-r5'. Se mata el proceso y los tuneles.
+
+!!! ABORTADO: PostgreSQL 5000 termino con codigo 124
+El motor queda instalado en la Pi para inspeccion. No se purgo nada.

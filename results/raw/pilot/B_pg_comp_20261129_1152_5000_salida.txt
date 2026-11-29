@@ -1,0 +1,50 @@
+﻿
+== 2026-11-29T12:19:04.8147141-06:00 PASO 0: comprobaciones previas ==
+Estado de la Pi antes de empezar:
+temp=temp=42.9'C throttled=throttled=0x0 gobernador=ondemand uptime=up 17 hours, 50 minutes
+Mem:             415         165         106          26         224         249
+/dev/mmcblk0p2   57G  2.6G   52G   5% /
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+sin_mongo
+== 2026-11-29T12:19:31.5673866-06:00 PASO 1: scripts de monitor, PostgreSQL y tunel ==
+ESTADO_PI: 17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log monitor_pid=468805 temp=42.9'C
+== 2026-11-29T12:19:59.4497049-06:00 PASO 2: cargar y validar 5000 documentos (feasibility, --expect-version 17) ==
+cargados 5000, contados 5000, almacenado {'total_bytes': 4734976, 'data_bytes': 4521984, 'index_bytes': 180224}
+{'utc': '2026-11-29T18:19:59Z', 'phase': 'initial', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 5000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== 2026-11-29T12:20:02.8536350-06:00 PASO 3: Q1 y Q2 x 5 repeticiones (1 cliente, size 5000, measure 60 s, cooldown 10 s, timeout 10000 ms) ==
+reposo: temp=44 C tras 1 s (objetivo <= 46 C)
+-- 2026-11-29T12:20:03.4752215-06:00 corrida Q2 r5 (measure 60 s, cooldown 10 s) --
+postgresql_jsonb-Q2-5000-c1-r5-20261129T182004Z: completed  | qps=11.866564396659173 p95=100.54669000000004 validaci¾n=pass
+== 2026-11-29T12:21:47.9666239-06:00 PASO 4: evidencia de la Pi y cierre ==
+BOOT_ID=5c49a318-6e32-41df-8147-89baf29a3f55
+UPTIME_DESDE=2026-11-28 18:28:48
+AHORA: temp=47.8'C throttled=0x0
+MONITOR_RESUMEN:
+muestras=27 temp_max_c=48.3 mem_available_min_kb=243072 muestras_sin_motor=0 throttled_distintos_de_0x0=[]
+sin parada por throttling
+OOM_O_KILLS:
+FIN_OOM
+CLUSTERS:
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+LOG_POSTGRES_ULTIMAS:
+2026-11-29 02:17:50.479 CST [360081] LOG:  background worker "logical replication launcher" (PID 360087) exited with exit code 1
+2026-11-29 02:17:50.479 CST [360082] LOG:  shutting down
+2026-11-29 02:17:50.487 CST [360082] LOG:  checkpoint starting: shutdown immediate
+2026-11-29 02:17:50.595 CST [360082] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.077 s, sync=0.005 s, total=0.116 s; sync files=2, longest=0.003 s, average=0.003 s; distance=0 kB, e
+2026-11-29 02:17:50.616 CST [360081] LOG:  database system is shut down
+2026-11-29 02:17:51.302 CST [360138] LOG:  starting PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-29 02:17:51.306 CST [360138] LOG:  listening on IPv6 address "::1", port 5432
+2026-11-29 02:17:51.306 CST [360138] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-11-29 02:17:51.312 CST [360138] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-29 02:17:51.339 CST [360141] LOG:  database system was shut down at 2026-11-29 02:17:50 CST
+2026-11-29 02:17:51.377 CST [360138] LOG:  database system is ready to accept connections
+2026-11-29 02:22:51.437 CST [360139] LOG:  checkpoint starting: time
+2026-11-29 02:24:41.151 CST [360139] LOG:  checkpoint complete: wrote 1087 buffers (13.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=109.670 s, sync=0.013 s, total=109.715 s; sync files=321, longest=0.010 s, average=0.001 s; distan
+2026-11-29 02:42:51.484 CST [360139] LOG:  checkpoint starting: time
+2026-11-29 02:43:51.929 CST [360139] LOG:  checkpoint complete: wrote 583 buffers (7.1%); 1 WAL file(s) added, 0 removed, 0 recycled; write=58.454 s, sync=0.015 s, total=60.445 s; sync files=40, longest=0.014 s, average=0.001 s; distance=44
+temp=temp=48.3'C throttled=throttled=0x0
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+== FIN (fallo=False). PostgreSQL queda corriendo en la Pi. Salida: C:\Users\luvia\edge-db\results\raw\pilot\B_pg_comp_20261129_1152_5000_salida.txt ==

@@ -1,22 +1,22 @@
 ﻿
-== 2026-11-28T20:53:29.3504729-06:00 PASO 1: apagado limpio de mongod y empaquetado de evidencia en la Pi ==
-{"t":{"$date":"2026-11-28T20:53:30.337-06:00"},"s":"I",  "c":"CONTROL",  "id":23285,   "ctx":"main","msg":"Automatically disabling TLS 1.0, to force-enable TLS 1.0 specify --sslDisabledProtocols 'none'"}
-{"t":{"$date":"2026-11-28T20:53:30.338-06:00"},"s":"I",  "c":"CONTROL",  "id":5945603, "ctx":"main","msg":"Multi threading initialized"}
-{"t":{"$date":"2026-11-28T20:53:30.340-06:00"},"s":"I",  "c":"NETWORK",  "id":4648601, "ctx":"main","msg":"Implicit TCP FastOpen unavailable. If TCP FastOpen is required, set at least one of the related parameters","attr":{"relatedParameters":["tcpFastOpenServer","tcpFastOpenClient","tcpFastOpenQueueSize"]}}
-{"t":{"$date":"2026-11-28T20:53:30.340-06:00"},"s":"I",  "c":"NETWORK",  "id":4915701, "ctx":"main","msg":"Initialized wire specification","attr":{"spec":{"incomingExternalClient":{"minWireVersion":0,"maxWireVersion":24},"incomingInternalClient":{"minWireVersion":0,"maxWireVersion":24},"outgoing":{"minWireVersion":6,"maxWireVersion":24},"isInternalClient":true}}}
-Killing process with pid: 27300
+== 2026-11-29T02:14:50.1120729-06:00 PASO 1: apagado limpio de mongod y empaquetado de evidencia en la Pi ==
+{"t":{"$date":"2026-11-29T02:14:52.004-06:00"},"s":"I",  "c":"CONTROL",  "id":23285,   "ctx":"main","msg":"Automatically disabling TLS 1.0, to force-enable TLS 1.0 specify --sslDisabledProtocols 'none'"}
+{"t":{"$date":"2026-11-29T02:14:52.006-06:00"},"s":"I",  "c":"CONTROL",  "id":5945603, "ctx":"main","msg":"Multi threading initialized"}
+{"t":{"$date":"2026-11-29T02:14:52.008-06:00"},"s":"I",  "c":"NETWORK",  "id":4648601, "ctx":"main","msg":"Implicit TCP FastOpen unavailable. If TCP FastOpen is required, set at least one of the related parameters","attr":{"relatedParameters":["tcpFastOpenServer","tcpFastOpenClient","tcpFastOpenQueueSize"]}}
+{"t":{"$date":"2026-11-29T02:14:52.012-06:00"},"s":"I",  "c":"NETWORK",  "id":4915701, "ctx":"main","msg":"Initialized wire specification","attr":{"spec":{"incomingExternalClient":{"minWireVersion":0,"maxWireVersion":24},"incomingInternalClient":{"minWireVersion":0,"maxWireVersion":24},"outgoing":{"minWireVersion":6,"maxWireVersion":24},"isInternalClient":true}}}
+Killing process with pid: 270584
 sin_mongod_tras_apagar
-64260d029b34340d690ee57931d242a7ac22f8b03ae773daa67113c7ff29b87d  /home/edgelab/evidencia_A.tgz
-== 2026-11-28T20:53:35.1646328-06:00 PASO 2: copiar el paquete al PC y verificar ==
-hash paquete remoto=64260d029b34340d690ee57931d242a7ac22f8b03ae773daa67113c7ff29b87d local=64260d029b34340d690ee57931d242a7ac22f8b03ae773daa67113c7ff29b87d
-A_mongod_final.log SHA-256 d53826d598f9469e9217597e2072670cdf2dd263fb71c710471bd3b098177b51
-A_feas_monitor.csv SHA-256 95d62d98398b0232f2b277c193eafdd750a7a05026220ee147c7fe2538f5661d
+4adcd05b8a38bfe5a6cebaa1221c4a766b0e710f4bbd657fcccb03f45e53831f  /home/edgelab/evidencia_A.tgz
+== 2026-11-29T02:14:56.6076257-06:00 PASO 2: copiar el paquete al PC y verificar ==
+hash paquete remoto=4adcd05b8a38bfe5a6cebaa1221c4a766b0e710f4bbd657fcccb03f45e53831f local=4adcd05b8a38bfe5a6cebaa1221c4a766b0e710f4bbd657fcccb03f45e53831f
+A_mongod_final.log SHA-256 629de43e23e89f679edbce755684d76f5bcd4766cd2d97b3f8287b24187ec228
+A_feas_monitor.csv SHA-256 d1f2182f23d63dddaaadc16685fe696870ba3bde18de6f7792a9bf9685b15705
 tarball de MongoDB B en el PC: 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897 (esperado 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897)
-== 2026-11-28T20:53:36.3005812-06:00 PASO 3: limpieza en la Pi y verificacion ==
+== 2026-11-29T02:14:57.2973129-06:00 PASO 3: limpieza en la Pi y verificacion ==
 VERIFICACION:
 sin_procesos_mongo
 trials_borrado
 puerto_27017_libre
 sin_paquetes_mongo
-/dev/mmcblk0p2   57G  2.3G   52G   5% /
+/dev/mmcblk0p2   57G  2.5G   52G   5% /
 == FIN. Salida guardada en C:\Users\luvia\edge-db\results\raw\mongo_candidates\A_limpieza_salida.txt ==

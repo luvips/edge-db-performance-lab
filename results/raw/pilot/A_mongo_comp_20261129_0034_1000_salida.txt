@@ -1,0 +1,77 @@
+﻿
+== 2026-11-29T00:35:53.6320866-06:00 PASO 0: comprobaciones previas ==
+SHA-256 del binario en el PC: 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897 (esperado 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897)
+Estado de la Pi antes de empezar:
+temp=temp=38.6'C throttled=throttled=0x0 gobernador=ondemand uptime=up 6 hours, 7 minutes
+Mem:             415         138         197           1         135         277
+/dev/mmcblk0p2   57G  2.5G   52G   5% /
+sin_motores_corriendo
+== 2026-11-29T00:36:20.3012970-06:00 PASO 1: copiar binario y scripts a la Pi (31 MB por Wi-Fi) ==
+== 2026-11-29T00:36:31.4321648-06:00 PASO 2: hash en la Pi y extraccion ==
+SHA-256 en la Pi: 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897
+db version v7.3.4
+== 2026-11-29T00:37:00.7778738-06:00 PASO 3: arrancar mongod y el monitor de la Pi ==
+ESTADO_PI: mongod=270584 monitor_pid=270621 temp=40.8'C
+== 2026-11-29T00:37:35.3161781-06:00 PASO 4: cargar y validar 1000 documentos (feasibility, --expect-version 7.3.4) ==
+cargados 1000, contados 1000, almacenado {'total_bytes': 233472, 'data_bytes': 204800, 'index_bytes': 28672, 'logical_bytes': 666891}
+{'utc': '2026-11-29T06:37:35Z', 'phase': 'initial', 'engine': 'mongodb', 'endpoint': '127.0.0.1:27018', 'engine_version': '7.3.4', 'documents': 1000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== 2026-11-29T00:37:37.8507463-06:00 PASO 5: piloto Q1 y Q2 x 5 repeticiones (1 cliente, size 1000, timeout de piloto 10000 ms) ==
+reposo: temp=40.8 C tras 0 s (objetivo <= 46 C)
+-- 2026-11-29T00:37:38.2836224-06:00 corrida Q1 r1 (measure 60 s, cooldown 10 s) --
+mongodb-Q1-1000-c1-r1-20261129T063738Z: completed  | qps=12.616574818001991 p95=88.5532 validaci¾n=pass
+reposo: temp=44 C tras 0 s (objetivo <= 46 C)
+-- 2026-11-29T00:39:23.3088643-06:00 corrida Q1 r2 (measure 60 s, cooldown 10 s) --
+mongodb-Q1-1000-c1-r2-20261129T063923Z: completed  | qps=12.283230911659581 p95=93.29422000000001 validaci¾n=pass
+reposo: temp=45.6 C tras 0 s (objetivo <= 46 C)
+-- 2026-11-29T00:41:08.4272006-06:00 corrida Q1 r3 (measure 60 s, cooldown 10 s) --
+mongodb-Q1-1000-c1-r3-20261129T064109Z: completed  | qps=12.316584042915379 p95=95.39882 validaci¾n=pass
+reposo: temp=45.1 C tras 11 s (objetivo <= 46 C)
+-- 2026-11-29T00:43:04.6399274-06:00 corrida Q1 r4 (measure 60 s, cooldown 10 s) --
+mongodb-Q1-1000-c1-r4-20261129T064306Z: completed  | qps=12.133233355490484 p95=103.09005499999999 validaci¾n=pass
+reposo: temp=45.6 C tras 11 s (objetivo <= 46 C)
+-- 2026-11-29T00:45:02.7220382-06:00 corrida Q1 r5 (measure 60 s, cooldown 10 s) --
+mongodb-Q1-1000-c1-r5-20261129T064503Z: completed  | qps=12.499847356030704 p95=95.90617499999999 validaci¾n=pass
+reposo: temp=45.1 C tras 11 s (objetivo <= 46 C)
+-- 2026-11-29T00:46:58.6567958-06:00 corrida Q2 r1 (measure 60 s, cooldown 10 s) --
+mongodb-Q2-1000-c1-r1-20261129T064659Z: completed  | qps=27.299666216081068 p95=58.83942500000001 validaci¾n=pass
+reposo: temp=45.6 C tras 11 s (objetivo <= 46 C)
+-- 2026-11-29T00:48:54.2029208-06:00 corrida Q2 r2 (measure 60 s, cooldown 10 s) --
+mongodb-Q2-1000-c1-r2-20261129T064855Z: completed  | qps=26.633228886687384 p95=58.941305000000035 validaci¾n=pass
+reposo: temp=45.1 C tras 11 s (objetivo <= 46 C)
+-- 2026-11-29T00:50:49.9790325-06:00 corrida Q2 r3 (measure 60 s, cooldown 10 s) --
+mongodb-Q2-1000-c1-r3-20261129T065050Z: completed  | qps=26.316489249668308 p95=58.93309 validaci¾n=pass
+reposo: temp=44.5 C tras 11 s (objetivo <= 46 C)
+-- 2026-11-29T00:52:45.4219839-06:00 corrida Q2 r4 (measure 60 s, cooldown 10 s) --
+mongodb-Q2-1000-c1-r4-20261129T065246Z: completed  | qps=27.58282921115812 p95=51.27983 validaci¾n=pass
+reposo: temp=45.1 C tras 11 s (objetivo <= 46 C)
+-- 2026-11-29T00:54:41.0826257-06:00 corrida Q2 r5 (measure 60 s, cooldown 10 s) --
+mongodb-Q2-1000-c1-r5-20261129T065441Z: completed  | qps=27.033132026610176 p95=58.072855000000004 validaci¾n=pass
+== 2026-11-29T00:56:25.8011449-06:00 PASO 6: evidencia de la Pi y cierre ==
+BOOT_ID=5c49a318-6e32-41df-8147-89baf29a3f55
+UPTIME_DESDE=2026-11-28 18:28:48
+AHORA: temp=47.2'C throttled=0x0
+MONITOR_RESUMEN:
+muestras=228 temp_max_c=48.3 mem_available_min_kb=242852 muestras_sin_motor=0 throttled_distintos_de_0x0=[]
+sin parada por throttling
+OOM_O_KILLS:
+FIN_OOM
+TAMANO_DATOS: 301M
+LOG_MONGOD_ULTIMAS:
+{"t":{"$date":"2026-11-29T00:54:42.101-06:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn62","msg":"Interrupted operation as its client disconnected","attr":{"opId":102401}}
+{"t":{"$date":"2026-11-29T00:54:42.104-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn62","msg":"Connection ended","attr":{"remote":"127.0.0.1:57856","uuid":{"uuid":{"$uuid":"c56db5ea-67c5-4661-ba32-426d278a960f"}},"connectionId
+{"t":{"$date":"2026-11-29T00:54:42.848-06:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:57876","uuid":{"uuid":{"$uuid":"0bf4fa75-b8c7-4860-897c-42fbdea04c0a"}},"connect
+{"t":{"$date":"2026-11-29T00:54:42.869-06:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn65","msg":"client metadata","attr":{"remote":"127.0.0.1:57876","client":"conn65","negotiatedCompressors":[],"doc":{"driver":{"name":"PyMongo|c
+{"t":{"$date":"2026-11-29T00:54:42.914-06:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:57882","uuid":{"uuid":{"$uuid":"0a25b717-9b66-400c-a611-b3f00761010f"}},"connect
+{"t":{"$date":"2026-11-29T00:54:42.914-06:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:57894","uuid":{"uuid":{"$uuid":"1d6df026-d6fa-4c08-84fb-6a0f49d176b7"}},"connect
+{"t":{"$date":"2026-11-29T00:54:42.918-06:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn66","msg":"client metadata","attr":{"remote":"127.0.0.1:57882","client":"conn66","negotiatedCompressors":[],"doc":{"driver":{"name":"PyMongo|c
+{"t":{"$date":"2026-11-29T00:54:42.918-06:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn67","msg":"client metadata","attr":{"remote":"127.0.0.1:57894","client":"conn67","negotiatedCompressors":[],"doc":{"driver":{"name":"PyMongo|c
+{"t":{"$date":"2026-11-29T00:54:42.924-06:00"},"s":"I",  "c":"NETWORK",  "id":6788700, "ctx":"conn66","msg":"Received first command on ingress connection since session start or auth handshake","attr":{"elapsedMillis":6}}
+{"t":{"$date":"2026-11-29T00:55:05.203-06:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1795935305,"ts_usec":203177,"thread":"270584:0x7fa3cfec60","session_name":"WT
+{"t":{"$date":"2026-11-29T00:56:05.235-06:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1795935365,"ts_usec":235013,"thread":"270584:0x7fa3cfec60","session_name":"WT
+{"t":{"$date":"2026-11-29T00:56:23.016-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn66","msg":"Connection ended","attr":{"remote":"127.0.0.1:57882","uuid":{"uuid":{"$uuid":"0a25b717-9b66-400c-a611-b3f00761010f"}},"connectionId
+{"t":{"$date":"2026-11-29T00:56:23.016-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn67","msg":"Connection ended","attr":{"remote":"127.0.0.1:57894","uuid":{"uuid":{"$uuid":"1d6df026-d6fa-4c08-84fb-6a0f49d176b7"}},"connectionId
+{"t":{"$date":"2026-11-29T00:56:23.475-06:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn65","msg":"Interrupted operation as its client disconnected","attr":{"opId":105483}}
+{"t":{"$date":"2026-11-29T00:56:23.478-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn65","msg":"Connection ended","attr":{"remote":"127.0.0.1:57876","uuid":{"uuid":{"$uuid":"0bf4fa75-b8c7-4860-897c-42fbdea04c0a"}},"connectionId
+temp=temp=46.7'C throttled=throttled=0x0
+270584 x/mongodb/bin/mongod --dbpath /home/edgelab/trials/B-armv8a-7.3.4/data --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /home/edgelab/trials/B-armv8a-7.3.4/mongod.log --logappend --fork
+== FIN (fallo=False). mongod queda corriendo en la Pi. Salida: C:\Users\luvia\edge-db\results\raw\pilot\A_mongo_comp_20261129_0034_1000_salida.txt ==
