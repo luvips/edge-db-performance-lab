@@ -17,9 +17,10 @@ Log "== $(Get-Date -Format o) PASO 1: detener el cluster y empaquetar log + moni
 $r1 = 'export PAGER=cat; sudo systemctl stop postgresql; sleep 2; (pgrep -x postgres || echo sin_postgres_tras_detener); sudo cp /var/log/postgresql/postgresql-17-main.log ~/pg_main.log && sudo chown edgelab:edgelab ~/pg_main.log && cp ~/trials/PG/feas_monitor.csv ~/pg_feas_monitor.csv && tar czf ~/evidencia_PG.tgz -C ~ pg_main.log pg_feas_monitor.csv && sha256sum ~/evidencia_PG.tgz'
 $res1 = ssh -t -q $pi $r1 2>&1 | ForEach-Object { ("$_" -replace "`r", "") }
 $res1 | ForEach-Object { Log $_ }
-$line = ($res1 | Where-Object { $_ -match '^[0-9a-f]{64}\s' } | Select-Object -Last 1)
+$rx = '([0-9a-f]{64})\s+\S*evidencia_PG\.tgz'
+$line = ($res1 | Where-Object { $_ -match $rx } | Select-Object -Last 1)
 if (-not $line) { Log "No se obtuvo el hash del paquete remoto. NO se purga nada."; exit 1 }
-$remoteHash = ($line -split '\s+')[0]
+[void]($line -match $rx); $remoteHash = $Matches[1]
 
 Log "== $(Get-Date -Format o) PASO 2: copiar al PC y verificar =="
 $bundle = Join-Path $tmp "evidencia_PG.tgz"
