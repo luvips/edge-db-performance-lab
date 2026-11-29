@@ -1,0 +1,14 @@
+# Salida pegada por la estudiante desde PowerShell (administrador), 2026-11-28 ~18:56 hora local. No es salida de un script.
+net start w32time -> servicio iniciado correctamente
+w32tm /config /manualpeerlist:"time.windows.com,0x9 pool.ntp.org,0x9" /syncfromflags:manual /update -> correcto
+w32tm /resync /force -> correcto
+w32tm /query /status:
+Indicador de salto: 0 (ninguna advertencia)
+Capa: 5 (referencia secundaria - sincronizada mediante (S)NTP)
+Precision: -23 (119.209ns por tick)
+Demora de raiz: 0.0452881s
+Dispersion de raiz: 8.1659942s
+Id. de referencia: 0x287706E4 (IP de origen: 40.119.6.228)
+Ultima sincronizacion de hora correcta: 28/11/2026 06:56:29 p. m.
+Origen: time.windows.com,0x9
+Intervalo de sondeo: 10 (1024s)

@@ -1,0 +1,44 @@
+﻿
+== 2026-11-28T16:35:12.7017432-06:00 PASO 1: estado ANTES del reinicio y reinicio limpio de mongod ==
+BOOT_ID=909a0cef-aa08-4af8-9b38-c38031c3761d
+UPTIME_DESDE=2026-11-28 16:30:59
+temp=39.2'C
+throttled=0x0
+Mem:             415         145         184           2         139         269
+TRAS_APAGAR:
+sin_mongod
+TRAS_ARRANCAR:
+BOOT_ID=909a0cef-aa08-4af8-9b38-c38031c3761d
+UPTIME_DESDE=2026-11-28 16:30:59
+temp=39.2'C
+throttled=0x0
+Mem:             415         212          66           0         188         202
+1124 x/mongodb/bin/mongod --dbpath /home/edgelab/trials/B-armv8a-7.3.4/data --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /home/edgelab/trials/B-armv8a-7.3.4/mongod.log --logappend --fork
+== 2026-11-28T16:35:35.8488663-06:00 PASO 2: tunel y feasibility --after-restart ==
+{'utc': '2026-11-28T22:36:21Z', 'phase': 'after_restart', 'engine': 'mongodb', 'endpoint': '127.0.0.1:27018', 'engine_version': '7.3.4', 'documents': 50000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== 2026-11-28T16:36:28.3092912-06:00 PASO 3: evidencia de estabilidad DESPUES de la prueba ==
+BOOT_ID=909a0cef-aa08-4af8-9b38-c38031c3761d
+UPTIME_DESDE=2026-11-28 16:30:59
+temp=40.2'C
+throttled=0x0
+Mem:             415         160         181           0         124         254
+1124 x/mongodb/bin/mongod --dbpath /home/edgelab/trials/B-armv8a-7.3.4/data --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /home/edgelab/trials/B-armv8a-7.3.4/mongod.log --logappend --fork
+OOM_O_KILLS:
+FIN_OOM
+LOG_MONGOD_ULTIMAS:
+{"t":{"$date":"2026-11-28T16:36:21.839-06:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:47710","uuid":{"uuid":{"$uuid":"3b8e9ad0-dbec-4438-bd2f-68c27114b9b9"}},"connect
+{"t":{"$date":"2026-11-28T16:36:21.840-06:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:47722","uuid":{"uuid":{"$uuid":"6a4e9649-37be-4743-a1be-71be61e0e416"}},"connect
+{"t":{"$date":"2026-11-28T16:36:21.845-06:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn6","msg":"client metadata","attr":{"remote":"127.0.0.1:47710","client":"conn6","negotiatedCompressors":[],"doc":{"driver":{"name":"PyMongo|c",
+{"t":{"$date":"2026-11-28T16:36:21.851-06:00"},"s":"I",  "c":"NETWORK",  "id":6788700, "ctx":"conn6","msg":"Received first command on ingress connection since session start or auth handshake","attr":{"elapsedMillis":5}}
+{"t":{"$date":"2026-11-28T16:36:21.855-06:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn7","msg":"client metadata","attr":{"remote":"127.0.0.1:47722","client":"conn7","negotiatedCompressors":[],"doc":{"driver":{"name":"PyMongo|c",
+{"t":{"$date":"2026-11-28T16:36:22.272-06:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn2","msg":"Interrupted operation as its client disconnected","attr":{"opId":11265}}
+{"t":{"$date":"2026-11-28T16:36:22.322-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn2","msg":"Connection ended","attr":{"remote":"127.0.0.1:47694","uuid":{"uuid":{"$uuid":"38ae7ea6-c972-4e29-9aa8-d868c9ab352c"}},"connectionId"
+{"t":{"$date":"2026-11-28T16:36:22.450-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn6","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"aggre
+{"t":{"$date":"2026-11-28T16:36:26.930-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn6","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"aggre
+{"t":{"$date":"2026-11-28T16:36:27.410-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn6","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"aggre
+{"t":{"$date":"2026-11-28T16:36:27.483-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn6","msg":"Connection ended","attr":{"remote":"127.0.0.1:47710","uuid":{"uuid":{"$uuid":"3b8e9ad0-dbec-4438-bd2f-68c27114b9b9"}},"connectionId"
+{"t":{"$date":"2026-11-28T16:36:27.620-06:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn5","msg":"Interrupted operation as its client disconnected","attr":{"opId":14337}}
+{"t":{"$date":"2026-11-28T16:36:27.621-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn7","msg":"Connection ended","attr":{"remote":"127.0.0.1:47722","uuid":{"uuid":{"$uuid":"6a4e9649-37be-4743-a1be-71be61e0e416"}},"connectionId"
+{"t":{"$date":"2026-11-28T16:36:27.623-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn5","msg":"Connection ended","attr":{"remote":"127.0.0.1:47708","uuid":{"uuid":{"$uuid":"8f275097-c386-42a9-aab8-1df10fe1d7d1"}},"connectionId"
+{"t":{"$date":"2026-11-28T16:36:29.156-06:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1795905389,"ts_usec":156744,"thread":"1124:0x7f87beec60","session_name":"WT_S
+== FIN. Salida guardada en C:\Users\luvia\edge-db\results\raw\mongo_candidates\B_reinicio_50000_salida.txt ==

@@ -1,0 +1,23 @@
+﻿
+== 2026-11-28T22:39:08.2889474-06:00 PASO 0: comprobaciones previas ==
+Estado de la Pi antes de empezar:
+temp=temp=41.9'C throttled=throttled=0x0 gobernador=ondemand uptime=up 4 hours, 10 minutes
+Mem:             415         191         148          48         178         223
+/dev/mmcblk0p2   57G  2.7G   52G   5% /
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+sin_mongo
+== 2026-11-28T22:39:36.9355998-06:00 PASO 1: scripts de monitor, PostgreSQL y tunel ==
+ESTADO_PI: 17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log monitor_pid=219607 temp=41.9'C
+== 2026-11-28T22:40:04.6871608-06:00 PASO 2: cargar y validar 25000 documentos (feasibility, --expect-version 17) ==
+cargados 25000, contados 25000, almacenado {'total_bytes': 22134784, 'data_bytes': 21299200, 'index_bytes': 802816}
+{'utc': '2026-11-29T04:40:04Z', 'phase': 'initial', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 25000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== 2026-11-28T22:40:17.0128151-06:00 PASO 3: Q1 y Q2 x 3 repeticiones (1 cliente, size 25000, measure 120 s, cooldown 10 s, timeout 10000 ms) ==
+reposo: temp=45.1 C tras 1 s (objetivo <= 46 C)
+-- 2026-11-28T22:40:17.6782835-06:00 corrida Q1 r1 (measure 120 s, cooldown 10 s) --
+postgresql_jsonb-Q1-25000-c1-r1-20261129T044020Z: completed  | qps=0.6083309268775751 p95=1653.30424 validaci¾n=pass
+reposo: temp=45.6 C tras 63 s (objetivo <= 46 C)
+-- 2026-11-28T22:44:09.0594275-06:00 corrida Q1 r2 (measure 120 s, cooldown 10 s) --
+postgresql_jsonb-Q1-25000-c1-r2-20261129T044411Z: completed  | qps=0.5999885247194743 p95=1657.148825 validaci¾n=pass
+reposo: temp=45.6 C tras 94 s (objetivo <= 46 C)
+-- 2026-11-28T22:48:30.4431005-06:00 corrida Q1 r3 (measure 120 s, cooldown 10 s) --

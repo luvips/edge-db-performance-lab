@@ -1,0 +1,49 @@
+﻿
+== 2026-11-28T01:32:18.3523791-06:00 PASO 1: estado ANTES del reinicio y reinicio limpio de mongod ==
+BOOT_ID=6894969d-fd61-4a5f-ae1e-c9a6ccef5fa8
+UPTIME_DESDE=2026-11-27 22:42:37
+temp=39.2'C
+throttled=0x0
+Mem:             415         221          45           0         200         193
+18191 x/mongodb/bin/mongod --dbpath /home/edgelab/trials/B-armv8a-7.3.4/data --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /home/edgelab/trials/B-armv8a-7.3.4/mongod.log --fork
+APAGANDO
+{"t":{"$date":"2026-11-28T01:32:24.682-06:00"},"s":"I",  "c":"CONTROL",  "id":23285,   "ctx":"main","msg":"Automatically disabling TLS 1.0, to force-enable TLS 1.0 specify --sslDisabledProtocols 'none'"}
+{"t":{"$date":"2026-11-28T01:32:24.697-06:00"},"s":"I",  "c":"CONTROL",  "id":5945603, "ctx":"main","msg":"Multi threading initialized"}
+{"t":{"$date":"2026-11-28T01:32:24.699-06:00"},"s":"I",  "c":"NETWORK",  "id":4648601, "ctx":"main","msg":"Implicit TCP FastOpen unavailable. If TCP FastOpen is required, set at least one of the related parameters","attr":{"relatedParameters":["tcpFastOpenServer","tcpFastOpenClient","tcpFastOpenQueueSize"]}}
+{"t":{"$date":"2026-11-28T01:32:24.700-06:00"},"s":"I",  "c":"NETWORK",  "id":4915701, "ctx":"main","msg":"Initialized wire specification","attr":{"spec":{"incomingExternalClient":{"minWireVersion":0,"maxWireVersion":24},"incomingInternalClient":{"minWireVersion":0,"maxWireVersion":24},"outgoing":{"minWireVersion":6,"maxWireVersion":24},"isInternalClient":true}}}
+Killing process with pid: 18191
+TRAS_APAGAR:
+sin_mongod
+TRAS_ARRANCAR:
+BOOT_ID=6894969d-fd61-4a5f-ae1e-c9a6ccef5fa8
+UPTIME_DESDE=2026-11-27 22:42:37
+temp=39.2'C
+throttled=0x0
+Mem:             415         146         145           0         173         268
+19045 x/mongodb/bin/mongod --dbpath /home/edgelab/trials/B-armv8a-7.3.4/data --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /home/edgelab/trials/B-armv8a-7.3.4/mongod.log --logappend --fork
+== 2026-11-28T01:32:43.2319113-06:00 PASO 2: tunel y feasibility --after-restart ==
+{'utc': '2026-11-28T07:33:06Z', 'phase': 'after_restart', 'engine': 'mongodb', 'endpoint': '127.0.0.1:27018', 'engine_version': '7.3.4', 'documents': 1000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== 2026-11-28T01:33:07.9852791-06:00 PASO 3: evidencia de estabilidad DESPUES de la prueba ==
+BOOT_ID=6894969d-fd61-4a5f-ae1e-c9a6ccef5fa8
+UPTIME_DESDE=2026-11-27 22:42:37
+temp=38.6'C
+throttled=0x0
+Mem:             415         161         105           0         199         254
+19045 x/mongodb/bin/mongod --dbpath /home/edgelab/trials/B-armv8a-7.3.4/data --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /home/edgelab/trials/B-armv8a-7.3.4/mongod.log --logappend --fork
+OOM_O_KILLS:
+FIN_OOM
+{"t":{"$date":"2026-11-28T01:33:07.601-06:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:53370","uuid":{"uuid":{"$uuid":"bfedd7e6-bae9-485a-a797-245d5e170bcd"}},"connect
+{"t":{"$date":"2026-11-28T01:33:07.603-06:00"},"s":"I",  "c":"NETWORK",  "id":22943,   "ctx":"listener","msg":"Connection accepted","attr":{"remote":"127.0.0.1:53380","uuid":{"uuid":{"$uuid":"bad276e5-45ca-44c0-9984-84d101cb198c"}},"connect
+{"t":{"$date":"2026-11-28T01:33:07.610-06:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn7","msg":"client metadata","attr":{"remote":"127.0.0.1:53380","client":"conn7","negotiatedCompressors":[],"doc":{"driver":{"name":"PyMongo|c",
+{"t":{"$date":"2026-11-28T01:33:07.617-06:00"},"s":"I",  "c":"NETWORK",  "id":6788700, "ctx":"conn7","msg":"Received first command on ingress connection since session start or auth handshake","attr":{"elapsedMillis":6}}
+{"t":{"$date":"2026-11-28T01:33:07.623-06:00"},"s":"I",  "c":"NETWORK",  "id":51800,   "ctx":"conn6","msg":"client metadata","attr":{"remote":"127.0.0.1:53370","client":"conn6","negotiatedCompressors":[],"doc":{"driver":{"name":"PyMongo|c",
+{"t":{"$date":"2026-11-28T01:33:07.901-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn7","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"aggre
+{"t":{"$date":"2026-11-28T01:33:08.044-06:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn2","msg":"Interrupted operation as its client disconnected","attr":{"opId":11265}}
+{"t":{"$date":"2026-11-28T01:33:08.073-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn7","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"aggre
+{"t":{"$date":"2026-11-28T01:33:08.101-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn2","msg":"Connection ended","attr":{"remote":"127.0.0.1:53316","uuid":{"uuid":{"$uuid":"8482813e-b823-43ac-9e50-4188f6cfdb80"}},"connectionId"
+{"t":{"$date":"2026-11-28T01:33:08.142-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn7","msg":"Connection ended","attr":{"remote":"127.0.0.1:53380","uuid":{"uuid":{"$uuid":"bad276e5-45ca-44c0-9984-84d101cb198c"}},"connectionId"
+{"t":{"$date":"2026-11-28T01:33:08.613-06:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn5","msg":"Interrupted operation as its client disconnected","attr":{"opId":14337}}
+{"t":{"$date":"2026-11-28T01:33:08.616-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn5","msg":"Connection ended","attr":{"remote":"127.0.0.1:53354","uuid":{"uuid":{"$uuid":"f9cca25f-210f-4d11-95ad-e13abd5bc2b2"}},"connectionId"
+{"t":{"$date":"2026-11-28T01:33:08.617-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn6","msg":"Connection ended","attr":{"remote":"127.0.0.1:53370","uuid":{"uuid":{"$uuid":"bfedd7e6-bae9-485a-a797-245d5e170bcd"}},"connectionId"
+{"t":{"$date":"2026-11-28T01:33:36.695-06:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1795851216,"ts_usec":695686,"thread":"19045:0x7f8308ec60","session_name":"WT_
+{"t":{"$date":"2026-11-28T01:34:36.806-06:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"Checkpointer","msg":"WiredTiger message","attr":{"message":{"ts_sec":1795851276,"ts_usec":806288,"thread":"19045:0x7f8308ec60","session_name":"WT_

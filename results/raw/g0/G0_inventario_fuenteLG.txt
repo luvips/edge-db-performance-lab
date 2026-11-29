@@ -1,0 +1,179 @@
+﻿
+##### fecha_y_arranque
+2026-11-28T23:57:25Z
+uptime_desde=2026-11-28 16:30:59
+boot_id=909a0cef-aa08-4af8-9b38-c38031c3761d
+
+##### os_kernel
+Linux edge-db 6.18.50+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.50-1+rpt1 (2026-09-11) aarch64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+Raspberry Pi reference 2026-10-06
+Generated using pi-gen, https://github.com/RPi-Distro/pi-gen, b2cd98a9ee08a31ef7d0110ed09f2492bbd972ec, stage2
+Sep 14 2026 14:50:41 
+Copyright (c) 2012 Broadcom
+version a86983925695a7e63166327d7c002d64040ed31d (clean) (release) (start)
+
+##### cpu
+Architecture:                            aarch64
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Model name:                              Cortex-A53
+Thread(s) per core:                      1
+CPU(s) scaling MHz:                      100%
+CPU max MHz:                             1000.0000
+CPU min MHz:                             600.0000
+NUMA node0 CPU(s):                       0-3
+Features	: fp asimd evtstrm crc32 cpuid
+
+##### memoria
+               total        used        free      shared  buff/cache   available
+Mem:             415         134         166           1         169         280
+Swap:            414          18         396
+/home/edgelab/pi_inventory.sh: line 8: swapon: command not found
+/home/edgelab/pi_inventory.sh: line 8: zramctl: command not found
+
+##### almacenamiento
+NAME         SIZE TYPE MOUNTPOINT
+loop0        415M loop 
+mmcblk0     57.8G disk 
+Ôö£ÔöÇmmcblk0p1  512M part /boot/firmware
+ÔööÔöÇmmcblk0p2 57.3G part /
+zram0        415M disk [SWAP]
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/mmcblk0p2   57G  2.3G   52G   5% /
+/dev/mmcblk0p1  505M   75M  430M  15% /boot/firmware
+
+##### termico_y_reloj
+temp=42.4'C
+throttled=0x0
+frequency(48)=1000000000
+volt=1.2625V
+
+##### red
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+usb0             DOWN           10.12.194.1/28 
+wlan0            UP             192.168.100.16/24 2806:262:3482:8600:f79c:a36:45f6:3fd6/64 fe80::a563:2476:4aaa:3fb8/64 
+/home/edgelab/pi_inventory.sh: line 11: iw: command not found
+/home/edgelab/pi_inventory.sh: line 11: iw: command not found
+
+##### reloj_ntp
+               Local time: Sat 2026-11-28 17:57:25 CST
+           Universal time: Sat 2026-11-28 23:57:25 UTC
+                 RTC time: n/a
+                Time zone: America/Mexico_City (CST, -0600)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+
+##### arranque
+coherent_pool=1M 8250.nr_uarts=0 snd_bcm2835.enable_headphones=0 cgroup_disable=memory snd_bcm2835.enable_hdmi=1 snd_bcm2835.enable_hdmi=0  smsc95xx.macaddr=B8:27:EB:A8:2F:85 vc_mem.mem_base=0x1ec00000 vc_mem.mem_size=0x20000000  console=ttyS0,115200 console=tty1 root=PARTUUID=c249943b-02 rootfstype=ext4 fsck.repair=yes rootwait ds=nocloud;i=rpi-imager-1795839861609 cfg80211.ieee80211_regdom=MX
+dtparam=audio=on
+camera_auto_detect=1
+display_auto_detect=1
+auto_initramfs=1
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2
+disable_fw_kms_setup=1
+arm_64bit=1
+disable_overscan=1
+arm_boost=1
+[cm4]
+otg_mode=1
+[cm5]
+dtoverlay=dwc2,dr_mode=host
+[pi5]
+dtoverlay=nospi10
+[all]
+dtoverlay=dwc2,dr_mode=peripheral
+
+##### servicios_en_ejecucion
+cron.service
+dbus.service
+getty@tty1.service
+NetworkManager.service
+rpi-usb-gadget-ics.service
+ssh.service
+systemd-journald.service
+systemd-logind.service
+systemd-timedated.service
+systemd-timesyncd.service
+systemd-udevd.service
+user@1000.service
+wpa_supplicant.service
+
+##### temporizadores
+rpi-zram-writeback.timer rpi-zram-writeback.service
+logrotate.timer logrotate.service
+systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+
+##### puertos_escucha
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      32       10.12.194.1:53        0.0.0.0:*   
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*   
+LISTEN 0      128             [::]:22           [::]:*   
+
+##### procesos_por_memoria
+    PID COMMAND         %CPU %MEM   RSS
+      1 systemd          0.7  2.8 12060
+   8060 sshd-session    12.7  2.4 10432
+    536 NetworkManager   0.0  2.3  9780
+   4206 systemd          0.0  2.0  8748
+    514 systemd-logind   0.0  1.9  8148
+    272 systemd-journal  0.0  1.7  7408
+   8068 sshd-session     1.6  1.6  7224
+   8100 systemd-timedat 58.5  1.6  7192
+    968 sshd             0.0  1.5  6576
+    330 systemd-udevd    0.0  1.5  6516
+    320 systemd-timesyn  0.0  1.5  6460
+
+##### motores_instalados_o_corriendo
+sin_paquetes_de_motores
+sin_procesos_de_motores
+pgrep: invalid option -- 'E'
+System.Management.Automation.RemoteException
+Usage:
+ pgrep [options] <pattern>
+System.Management.Automation.RemoteException
+Options:
+ -d, --delimiter <string>  specify output delimiter
+ -l, --list-name           list PID and process name
+ -a, --list-full           list PID and full command line
+ -v, --inverse             negates the matching
+ -w, --lightweight         list all TID
+ -c, --count               count of matching processes
+ -f, --full                use full process name to match
+ -g, --pgroup <PGID,...>   match listed process group IDs
+ -G, --group <GID,...>     match real group IDs
+ -i, --ignore-case         match case insensitively
+ -n, --newest              select most recently started
+ -o, --oldest              select least recently started
+ -O, --older <seconds>     select where older than seconds
+ -P, --parent <PPID,...>   match only child processes of the given parent
+ -s, --session <SID,...>   match session IDs
+     --signal <sig>        signal to send (either number or name)
+ -t, --terminal <tty,...>  match by controlling terminal
+ -u, --euid <ID,...>       match by effective IDs
+ -U, --uid <ID,...>        match by real IDs
+ -x, --exact               match exactly with the command name
+ -F, --pidfile <file>      read PIDs from file
+ -L, --logpidfile          fail if PID file is not locked
+ -r, --runstates <state>   match runstates [D,S,Z,...]
+ -A, --ignore-ancestors    exclude our ancestors from results
+ --cgroup <grp,...>        match by cgroup v2 names
+ --ns <PID>                match the processes that belong to the same
+                           namespace as <pid>
+ --nslist <ns,...>         list which namespaces will be considered for
+                           the --ns option.
+                           Available namespaces: ipc, mnt, net, pid, user, uts
+System.Management.Automation.RemoteException
+ -h, --help     display this help and exit
+ -V, --version  output version information and exit
+System.Management.Automation.RemoteException
+For more details see pgrep(1).
+sin_usuario_postgres
+
+##### fin
+2026-11-28T23:57:25Z

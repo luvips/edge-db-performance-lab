@@ -1,0 +1,3 @@
+﻿
+== 2026-11-28T22:01:25.8857644-06:00 PASO 0: comprobaciones previas ==
+El puerto local 5433 ya esta ocupado (un tunel anterior). Cierra ese ssh.exe desde el Administrador de tareas y repite.

@@ -1,0 +1,46 @@
+﻿
+== 2026-11-28T01:40:28.5002236-06:00 PASO 1: copiar scripts de monitor a la Pi ==
+== 2026-11-28T01:40:34.2342859-06:00 PASO 2: tunel, mongod y monitor ==
+== 2026-11-28T01:41:25.2994368-06:00 NIVEL 5000: inicio ==
+cargados 5000, contados 5000, almacenado {'total_bytes': 1019904, 'data_bytes': 942080, 'index_bytes': 77824, 'logical_bytes': 3321461}
+{'utc': '2026-11-28T07:41:25Z', 'phase': 'initial', 'engine': 'mongodb', 'endpoint': '127.0.0.1:27018', 'engine_version': '7.3.4', 'documents': 5000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 5000: exit=0, duracion total (carga + Q1 + Q2 + validacion) = 4.5 s ==
+== 2026-11-28T01:41:29.7910496-06:00 NIVEL 10000: inicio ==
+cargados 10000, contados 10000, almacenado {'total_bytes': 2019328, 'data_bytes': 1875968, 'index_bytes': 143360, 'logical_bytes': 6630090}
+{'utc': '2026-11-28T07:41:29Z', 'phase': 'initial', 'engine': 'mongodb', 'endpoint': '127.0.0.1:27018', 'engine_version': '7.3.4', 'documents': 10000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 10000: exit=0, duracion total (carga + Q1 + Q2 + validacion) = 6.5 s ==
+== 2026-11-28T01:41:36.3508828-06:00 NIVEL 25000: inicio ==
+cargados 25000, contados 25000, almacenado {'total_bytes': 5013504, 'data_bytes': 4685824, 'index_bytes': 327680, 'logical_bytes': 16575927}
+{'utc': '2026-11-28T07:41:36Z', 'phase': 'initial', 'engine': 'mongodb', 'endpoint': '127.0.0.1:27018', 'engine_version': '7.3.4', 'documents': 25000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 25000: exit=0, duracion total (carga + Q1 + Q2 + validacion) = 13.6 s ==
+== 2026-11-28T01:41:49.9438312-06:00 NIVEL 50000: inicio ==
+cargados 50000, contados 50000, almacenado {'total_bytes': 9969664, 'data_bytes': 9322496, 'index_bytes': 647168, 'logical_bytes': 33137563}
+{'utc': '2026-11-28T07:41:50Z', 'phase': 'initial', 'engine': 'mongodb', 'endpoint': '127.0.0.1:27018', 'engine_version': '7.3.4', 'documents': 50000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 50000: exit=0, duracion total (carga + Q1 + Q2 + validacion) = 27.4 s ==
+== 2026-11-28T01:42:17.3396491-06:00 PASO 3: evidencia de estabilidad en la Pi ==
+BOOT_ID=6894969d-fd61-4a5f-ae1e-c9a6ccef5fa8
+UPTIME_DESDE=2026-11-27 22:42:37
+AHORA: temp=40.2'C throttled=0x0
+MONITOR_RESUMEN:
+muestras=21 temp_max_c=41.3 mem_available_min_kb=195328 muestras_sin_mongod=0 throttled_distintos_de_0x0=[]
+sin parada por throttling
+OOM_O_KILLS:
+FIN_OOM
+TAMANO_DATOS: 311M
+LOG_MONGOD_ULTIMAS:
+{"t":{"$date":"2026-11-28T01:42:11.215-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn32","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"aggr
+{"t":{"$date":"2026-11-28T01:42:11.221-06:00"},"s":"I",  "c":"COMMAND",  "id":20461,   "ctx":"conn32","msg":"CMD fsync","attr":{"lock":false,"forBackup":false}}
+{"t":{"$date":"2026-11-28T01:42:11.274-06:00"},"s":"I",  "c":"WTCHKPT",  "id":22430,   "ctx":"conn32","msg":"WiredTiger message","attr":{"message":{"ts_sec":1795851731,"ts_usec":273956,"thread":"19045:0x7efaf4ec60","session_name":"WT_SESSIO
+{"t":{"$date":"2026-11-28T01:42:12.022-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn32","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"admin.$cmd","collectionType":"admin","command":{"fsync":1,"l
+{"t":{"$date":"2026-11-28T01:42:12.435-06:00"},"s":"I",  "c":"STORAGE",  "id":22260,   "ctx":"TimestampMonitor","msg":"Removing drop-pending idents with drop timestamps before timestamp","attr":{"timestamp":{"$timestamp":{"t":0,"i":0}}}}
+{"t":{"$date":"2026-11-28T01:42:12.435-06:00"},"s":"I",  "c":"STORAGE",  "id":22237,   "ctx":"TimestampMonitor","msg":"Completing drop for ident","attr":{"ident":"index-5-4831388345231038275","dropTimestamp":{"$timestamp":{"t":0,"i":0}}}}
+{"t":{"$date":"2026-11-28T01:42:12.438-06:00"},"s":"I",  "c":"STORAGE",  "id":6776600, "ctx":"TimestampMonitor","msg":"The ident was successfully dropped","attr":{"ident":"index-5-4831388345231038275","dropTimestamp":{"$timestamp":{"t":0,"i
+{"t":{"$date":"2026-11-28T01:42:12.439-06:00"},"s":"I",  "c":"STORAGE",  "id":22237,   "ctx":"TimestampMonitor","msg":"Completing drop for ident","attr":{"ident":"collection-4-4831388345231038275","dropTimestamp":{"$timestamp":{"t":0,"i":0}
+{"t":{"$date":"2026-11-28T01:42:12.446-06:00"},"s":"I",  "c":"STORAGE",  "id":6776600, "ctx":"TimestampMonitor","msg":"The ident was successfully dropped","attr":{"ident":"collection-4-4831388345231038275","dropTimestamp":{"$timestamp":{"t"
+{"t":{"$date":"2026-11-28T01:42:17.031-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn32","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"aggr
+{"t":{"$date":"2026-11-28T01:42:17.502-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn32","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"aggr
+{"t":{"$date":"2026-11-28T01:42:17.592-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn32","msg":"Connection ended","attr":{"remote":"127.0.0.1:34694","uuid":{"uuid":{"$uuid":"5824658c-6914-448a-a911-fe39483b2783"}},"connectionId
+{"t":{"$date":"2026-11-28T01:42:17.691-06:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn31","msg":"Interrupted operation as its client disconnected","attr":{"opId":39939}}
+{"t":{"$date":"2026-11-28T01:42:17.692-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn33","msg":"Connection ended","attr":{"remote":"127.0.0.1:34696","uuid":{"uuid":{"$uuid":"04e1df28-fa12-4cbb-a36a-6056e4087052"}},"connectionId
+{"t":{"$date":"2026-11-28T01:42:17.694-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn31","msg":"Connection ended","attr":{"remote":"127.0.0.1:34686","uuid":{"uuid":{"$uuid":"e1e6b17d-5a03-4ead-be5e-7636820e3b11"}},"connectionId
+== FIN (fallo=False). Salida guardada en C:\Users\luvia\edge-db\results\raw\mongo_candidates\B_escala_salida.txt ==

@@ -1,0 +1,31 @@
+﻿
+== 2026-11-28T17:25:24.6251583-06:00 PASO 1: estado ANTES y reinicio del cluster ==
+BOOT_ID=909a0cef-aa08-4af8-9b38-c38031c3761d
+UPTIME_DESDE=2026-11-28 16:30:59
+temp=38.6'C
+throttled=0x0
+Mem:             415         162         133           9         185         252
+Ver Cluster Port Status Owner    Data directory              Log file
+[32m17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log[0m
+REINICIANDO
+TRAS_REINICIAR:
+BOOT_ID=909a0cef-aa08-4af8-9b38-c38031c3761d
+UPTIME_DESDE=2026-11-28 16:30:59
+temp=37.6'C
+throttled=0x0
+Mem:             415         155         140           8         183         260
+Ver Cluster Port Status Owner    Data directory              Log file
+[32m17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log[0m
+== 2026-11-28T17:25:39.4484643-06:00 PASO 2: tunel y feasibility --after-restart ==
+{'utc': '2026-11-28T23:26:43Z', 'phase': 'after_restart', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 50000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== 2026-11-28T17:26:49.7747733-06:00 PASO 3: evidencia DESPUES ==
+BOOT_ID=909a0cef-aa08-4af8-9b38-c38031c3761d
+UPTIME_DESDE=2026-11-28 16:30:59
+temp=39.7'C
+throttled=0x0
+Mem:             415         164         120          13         199         250
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+OOM_O_KILLS:
+FIN_OOM
+== FIN. Salida guardada en C:\Users\luvia\edge-db\results\raw\postgres\PG_reinicio_50000_salida.txt ==

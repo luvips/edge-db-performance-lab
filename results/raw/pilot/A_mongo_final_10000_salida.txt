@@ -1,0 +1,55 @@
+﻿
+== 2026-11-28T20:41:18.6856446-06:00 PASO 0: comprobaciones previas ==
+SHA-256 del binario en el PC: 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897 (esperado 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897)
+Estado de la Pi antes de empezar:
+temp=temp=41.3'C throttled=throttled=0x0 gobernador=ondemand uptime=up 2 hours, 12 minutes
+Mem:             415         269          33           3         166         145
+/dev/mmcblk0p2   57G  2.9G   52G   6% /
+27300 x/mongodb/bin/mongod --dbpath /home/edgelab/trials/B-armv8a-7.3.4/data --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /home/edgelab/trials/B-armv8a-7.3.4/mongod.log --logappend --fork
+== 2026-11-28T20:41:45.2495983-06:00 PASO 3: arrancar mongod y el monitor de la Pi ==
+ESTADO_PI: mongod=27300 monitor_pid=124756 temp=41.9'C
+== 2026-11-28T20:42:15.1570838-06:00 PASO 4: cargar y validar 10000 documentos (feasibility, --expect-version 7.3.4) ==
+cargados 10000, contados 10000, almacenado {'total_bytes': 2011136, 'data_bytes': 1863680, 'index_bytes': 147456, 'logical_bytes': 6630090}
+{'utc': '2026-11-29T02:42:15Z', 'phase': 'initial', 'engine': 'mongodb', 'endpoint': '127.0.0.1:27018', 'engine_version': '7.3.4', 'documents': 10000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== 2026-11-28T20:42:20.6739147-06:00 PASO 5: piloto Q1 y Q2 x 5 repeticiones (1 cliente, size 10000, timeout de piloto 10000 ms) ==
+reposo: temp=42.9 C tras 0 s (objetivo <= 46 C)
+-- 2026-11-28T20:42:21.0430368-06:00 corrida Q1 r4 (measure 60 s, cooldown 10 s) --
+mongodb-Q1-10000-c1-r4-20261129T024222Z: completed  | qps=1.5333230345136182 p95=673.44065 validaci¾n=pass
+reposo: temp=45.1 C tras 21 s (objetivo <= 46 C)
+-- 2026-11-28T20:44:26.8809758-06:00 corrida Q1 r5 (measure 60 s, cooldown 10 s) --
+mongodb-Q1-10000-c1-r5-20261129T024428Z: completed  | qps=1.5166411087362492 p95=678.52565 validaci¾n=pass
+reposo: temp=45.1 C tras 42 s (objetivo <= 46 C)
+-- 2026-11-28T20:46:53.7754750-06:00 corrida Q2 r4 (measure 60 s, cooldown 10 s) --
+mongodb-Q2-10000-c1-r4-20261129T024654Z: completed  | qps=5.41660941310517 p95=270.68188000000015 validaci¾n=pass
+reposo: temp=45.6 C tras 63 s (objetivo <= 46 C)
+-- 2026-11-28T20:49:41.1412425-06:00 corrida Q2 r5 (measure 60 s, cooldown 10 s) --
+mongodb-Q2-10000-c1-r5-20261129T024941Z: completed  | qps=5.93330107595315 p95=199.460125 validaci¾n=pass
+== 2026-11-28T20:51:25.2217304-06:00 PASO 6: evidencia de la Pi y cierre ==
+BOOT_ID=5c49a318-6e32-41df-8147-89baf29a3f55
+UPTIME_DESDE=2026-11-28 18:28:48
+AHORA: temp=48.9'C throttled=0x0
+MONITOR_RESUMEN:
+muestras=114 temp_max_c=49.9 mem_available_min_kb=138312 muestras_sin_motor=0 throttled_distintos_de_0x0=[]
+sin parada por throttling
+OOM_O_KILLS:
+FIN_OOM
+TAMANO_DATOS: 304M
+LOG_MONGOD_ULTIMAS:
+{"t":{"$date":"2026-11-28T20:51:20.654-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:20.846-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:21.012-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:21.169-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:21.371-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:21.549-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:21.736-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:21.921-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:22.077-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:22.252-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:22.427-06:00"},"s":"I",  "c":"COMMAND",  "id":51803,   "ctx":"conn159","msg":"Slow query","attr":{"type":"command","isFromUserConnection":true,"ns":"edgebench.orders","collectionType":"normal","command":{"agg
+{"t":{"$date":"2026-11-28T20:51:22.568-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn159","msg":"Connection ended","attr":{"remote":"127.0.0.1:44752","uuid":{"uuid":{"$uuid":"54a9a9ec-6a69-42c5-9b4a-eb30bd0e4be9"}},"connectionI
+{"t":{"$date":"2026-11-28T20:51:22.568-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn160","msg":"Connection ended","attr":{"remote":"127.0.0.1:44764","uuid":{"uuid":{"$uuid":"14922ac5-8255-4cb7-8c6f-525d86943fb5"}},"connectionI
+{"t":{"$date":"2026-11-28T20:51:23.061-06:00"},"s":"I",  "c":"-",        "id":20883,   "ctx":"conn158","msg":"Interrupted operation as its client disconnected","attr":{"opId":195595}}
+{"t":{"$date":"2026-11-28T20:51:23.063-06:00"},"s":"I",  "c":"NETWORK",  "id":22944,   "ctx":"conn158","msg":"Connection ended","attr":{"remote":"127.0.0.1:44750","uuid":{"uuid":{"$uuid":"e3e6acc1-6752-40ba-aeee-a29c221c8583"}},"connectionI
+temp=temp=48.9'C throttled=throttled=0x0
+27300 x/mongodb/bin/mongod --dbpath /home/edgelab/trials/B-armv8a-7.3.4/data --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --logpath /home/edgelab/trials/B-armv8a-7.3.4/mongod.log --logappend --fork
+== FIN (fallo=False). mongod queda corriendo en la Pi. Salida: C:\Users\luvia\edge-db\results\raw\pilot\A_mongo_final_10000_salida.txt ==

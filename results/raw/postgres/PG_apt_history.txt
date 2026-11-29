@@ -1,0 +1,58 @@
+﻿Start-Date: 2026-11-28  17:00:34
+Commandline: apt-get install -y -q --no-install-recommends postgresql
+Install: ssl-cert:arm64 (1.1.3, automatic), postgresql-17:arm64 (17.12-0+deb13u1, automatic), postgresql-common-dev:arm64 (278+deb13u1, automatic), libllvm19:arm64 (1:19.1.7-3+b1, automatic), libjson-perl:arm64 (4.10000-1, automatic), libz3-4:arm64 (4.13.3-1, automatic), postgresql-client-17:arm64 (17.12-0+deb13u1, automatic), libipc-run-perl:arm64 (20231003.0-2, automatic), libxslt1.1:arm64 (1.1.35-1.2+deb13u3, automatic), postgresql-common:arm64 (278+deb13u1, automatic), postgresql-client-common:arm64 (278+deb13u1, automatic), libio-pty-perl:arm64 (1:1.20-1+b3, automatic), postgresql:arm64 (17+278+deb13u1), libpq5:arm64 (17.12-0+deb13u1, automatic)
+Start-Date: 2026-11-28  17:35:06
+Commandline: apt-get purge -y libpq5 postgresql postgresql-17 postgresql-client-17 postgresql-client-common postgresql-common postgresql-common-dev
+Removing libllvm19:arm64 (1:19.1.7-3+b1) ...
+
+Removing libxslt1.1:arm64 (1.1.35-1.2+deb13u3) ...
+
+Removing libz3-4:arm64 (4.13.3-1) ...
+
+Removing ssl-cert (1.1.3) ...
+
+Processing triggers for man-db (2.13.1-1) ...
+
+Processing triggers for libc-bin (2.41-12+rpt1+deb13u4) ...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 66776 files and directories currently installed.)
+
+Purging configuration files for ssl-cert (1.1.3) ...
+
+VERIF:
+sin_restos
+0
+/dev/mmcblk0p2   57G  2.3G   52G   5% /
+Package 'ssl-cert' is not installed, so not removed
+Package 'libllvm19' is not installed, so not removed
+Package 'libjson-perl' is not installed, so not removed
+Package 'libz3-4' is not installed, so not removed
+Package 'libipc-run-perl' is not installed, so not removed
+Package 'libxslt1.1' is not installed, so not removed
+Package 'libio-pty-perl' is not installed, so not removed
+0 upgraded, 0 newly installed, 0 to remove and 71 not upgraded.
+VERIF:
+sin_restos
+0
+/dev/mmcblk0p2   57G  2.3G   52G   5% /

@@ -1,0 +1,12 @@
+﻿
+== 2026-11-28T18:33:43.0158586-06:00 PASO 0: comprobar que el cable USB de datos esta desconectado ==
+USB gadget responde: False (IgnorarUSB=False)
+PASOS 1-2 omitidos (-SaltarCongelado): el congelado ya se aplico antes.
+== 2026-11-28T18:33:46.6833013-06:00 PASO 3: inventario (tras el congelado) ==
+inventario guardado en G0_inventario.txt
+== 2026-11-28T18:33:48.1623724-06:00 PASO 4: RTT laptop -> Pi por Wi-Fi (100 pings) y reloj del laptop ==
+RTT ms: recibidos=100/100 perdidos=0 min=2 p50=3 p95=10.25 max=44
+estado del reloj del laptop guardado (w32tm)
+== 2026-11-28T18:35:30.9989392-06:00 PASO 5: reposo de 120 s sin trafico, luego baseline de 600 s ==
+baseline: 600 muestras, SHA-256 9f78be013aaf677dad187293af1c3d048e20a5136ba7a66cea2b93c500a01a0d
+== FIN. Resultados en C:\Users\luvia\edge-db\results\raw\g0 ==

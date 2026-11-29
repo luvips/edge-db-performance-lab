@@ -1,0 +1,33 @@
+{
+  "spec": {
+    "engine_label": "postgresql_jsonb",
+    "engine_version": "17.12 (Debian 17.12-0+deb13u1)",
+    "engine_proc": "postgres",
+    "query_id": "Q2",
+    "q2": {
+      "start": "2025-03-01T00:00:00Z",
+      "end": "2025-07-01T00:00:00Z",
+      "status": "completed",
+      "limit": 1000
+    },
+    "document_count": 50000,
+    "dataset_id": "orders-s20261128-g1",
+    "dataset_hash": "452992c7d843d318aa2b23ea750c1a4efba5a857ed313128e86d4c64e7c51b95",
+    "concurrency": 1,
+    "run_number": 3,
+    "device_id": "rpi-zero2w-01",
+    "thermal_condition": "no_heatsink"
+  },
+  "run_config": {
+    "clients": 1,
+    "warmup_s": 30.0,
+    "measure_s": 150.0,
+    "cooldown_s": 10.0
+  },
+  "limits": {
+    "max_temp_c": 75.0,
+    "stale_after_s": 10.0,
+    "abort_on_undervoltage": true
+  },
+  "edgebench_version": "0.1.0"
+}

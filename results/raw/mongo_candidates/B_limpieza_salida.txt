@@ -1,0 +1,22 @@
+﻿
+== 2026-11-28T16:46:40.4247930-06:00 PASO 1: apagado limpio de mongod y empaquetado de evidencia en la Pi ==
+{"t":{"$date":"2026-11-28T16:47:25.458-06:00"},"s":"I",  "c":"CONTROL",  "id":23285,   "ctx":"main","msg":"Automatically disabling TLS 1.0, to force-enable TLS 1.0 specify --sslDisabledProtocols 'none'"}
+{"t":{"$date":"2026-11-28T16:47:25.489-06:00"},"s":"I",  "c":"CONTROL",  "id":5945603, "ctx":"main","msg":"Multi threading initialized"}
+{"t":{"$date":"2026-11-28T16:47:25.524-06:00"},"s":"I",  "c":"NETWORK",  "id":4648601, "ctx":"main","msg":"Implicit TCP FastOpen unavailable. If TCP FastOpen is required, set at least one of the related parameters","attr":{"relatedParameters":["tcpFastOpenServer","tcpFastOpenClient","tcpFastOpenQueueSize"]}}
+{"t":{"$date":"2026-11-28T16:47:25.562-06:00"},"s":"I",  "c":"NETWORK",  "id":4915701, "ctx":"main","msg":"Initialized wire specification","attr":{"spec":{"incomingExternalClient":{"minWireVersion":0,"maxWireVersion":24},"incomingInternalClient":{"minWireVersion":0,"maxWireVersion":24},"outgoing":{"minWireVersion":6,"maxWireVersion":24},"isInternalClient":true}}}
+Killing process with pid: 1124
+sin_mongod_tras_apagar
+6e60d5ea5700fae61f8f58d4971ac52ff913fc60cca40feea5ab955c38e1fa95  /home/edgelab/evidencia_B.tgz
+== 2026-11-28T16:47:36.7712476-06:00 PASO 2: copiar el paquete al PC y verificar ==
+hash paquete remoto=6e60d5ea5700fae61f8f58d4971ac52ff913fc60cca40feea5ab955c38e1fa95 local=6e60d5ea5700fae61f8f58d4971ac52ff913fc60cca40feea5ab955c38e1fa95
+hash tarball de MongoDB B: 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897 (esperado 8ba70dec79a1b332ecdfb4ab4e02e4980b8832706a1d189bfdc00c1f2290a897)
+Evidencia copiada: B_mongod_final.log, B_feas_monitor.csv. Binario en artifacts\mongo-B (fuera de Git).
+== 2026-11-28T16:48:14.4318035-06:00 PASO 3: limpieza en la Pi y verificacion ==
+VERIFICACION:
+sin_procesos_mongo
+trials_borrado
+puerto_27017_libre
+sin_unidades_mongo
+sin_paquetes_mongo
+/dev/mmcblk0p2   57G  2.3G   52G   5% /
+== FIN. Salida guardada en C:\Users\luvia\edge-db\results\raw\mongo_candidates\B_limpieza_salida.txt ==

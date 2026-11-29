@@ -1,0 +1,52 @@
+﻿
+== 2026-11-28T17:11:28.3246589-06:00 PASO 1: copiar scripts de monitor a la Pi ==
+== 2026-11-28T17:11:33.5954346-06:00 PASO 2: tunel y monitor ==
+== 2026-11-28T17:12:03.5565373-06:00 NIVEL 1000: inicio ==
+cargados 1000, contados 1000, almacenado {'total_bytes': 933888, 'data_bytes': 851968, 'index_bytes': 49152}
+{'utc': '2026-11-28T23:12:03Z', 'phase': 'initial', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 1000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 1000: exit=0, duracion total (carga + ANALYZE + Q1 + Q2 + validacion) = 5.6 s ==
+== 2026-11-28T17:12:09.1913866-06:00 NIVEL 5000: inicio ==
+cargados 5000, contados 5000, almacenado {'total_bytes': 4734976, 'data_bytes': 4521984, 'index_bytes': 180224}
+{'utc': '2026-11-28T23:12:09Z', 'phase': 'initial', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 5000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 5000: exit=0, duracion total (carga + ANALYZE + Q1 + Q2 + validacion) = 2.6 s ==
+== 2026-11-28T17:12:11.8223134-06:00 NIVEL 10000: inicio ==
+cargados 10000, contados 10000, almacenado {'total_bytes': 9084928, 'data_bytes': 8716288, 'index_bytes': 335872}
+{'utc': '2026-11-28T23:12:11Z', 'phase': 'initial', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 10000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 10000: exit=0, duracion total (carga + ANALYZE + Q1 + Q2 + validacion) = 5.9 s ==
+== 2026-11-28T17:12:17.6810017-06:00 NIVEL 25000: inicio ==
+cargados 25000, contados 25000, almacenado {'total_bytes': 22134784, 'data_bytes': 21299200, 'index_bytes': 802816}
+{'utc': '2026-11-28T23:12:17Z', 'phase': 'initial', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 25000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 25000: exit=0, duracion total (carga + ANALYZE + Q1 + Q2 + validacion) = 18 s ==
+== 2026-11-28T17:12:35.7102345-06:00 NIVEL 50000: inicio ==
+cargados 50000, contados 50000, almacenado {'total_bytes': 43376640, 'data_bytes': 41746432, 'index_bytes': 1589248}
+{'utc': '2026-11-28T23:12:35Z', 'phase': 'initial', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 50000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== NIVEL 50000: exit=0, duracion total (carga + ANALYZE + Q1 + Q2 + validacion) = 34 s ==
+== 2026-11-28T17:13:09.7007563-06:00 PASO 3: evidencia de estabilidad en la Pi ==
+BOOT_ID=909a0cef-aa08-4af8-9b38-c38031c3761d
+UPTIME_DESDE=2026-11-28 16:30:59
+AHORA: temp=40.8'C throttled=0x0
+MONITOR_RESUMEN:
+muestras=26 temp_max_c=42.4 mem_available_min_kb=190816 muestras_sin_motor=0 throttled_distintos_de_0x0=[]
+sin parada por throttling
+OOM_O_KILLS:
+FIN_OOM
+CLUSTERS:
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+LOG_POSTGRES_ULTIMAS:
+2026-11-28 17:02:18.048 CST [3915] LOG:  background worker "logical replication launcher" (PID 3921) exited with exit code 1
+2026-11-28 17:02:18.049 CST [3916] LOG:  shutting down
+2026-11-28 17:02:18.055 CST [3916] LOG:  checkpoint starting: shutdown immediate
+2026-11-28 17:02:18.157 CST [3916] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.012 s, sync=0.010 s, total=0.108 s; sync files=2, longest=0.008 s, average=0.005 s; distance=0 kB, est
+2026-11-28 17:02:18.177 CST [3915] LOG:  database system is shut down
+2026-11-28 17:02:18.858 CST [3974] LOG:  starting PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-28 17:02:18.866 CST [3974] LOG:  listening on IPv6 address "::1", port 5432
+2026-11-28 17:02:18.867 CST [3974] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-11-28 17:02:18.873 CST [3974] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-28 17:02:18.896 CST [3977] LOG:  database system was shut down at 2026-11-28 17:02:18 CST
+2026-11-28 17:02:18.933 CST [3974] LOG:  database system is ready to accept connections
+2026-11-28 17:07:18.995 CST [3975] LOG:  checkpoint starting: time
+2026-11-28 17:08:57.023 CST [3975] LOG:  checkpoint complete: wrote 969 buffers (11.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=97.934 s, sync=0.012 s, total=98.029 s; sync files=316, longest=0.008 s, average=0.001 s; distance=45
+2026-11-28 17:12:18.126 CST [3975] LOG:  checkpoint starting: time
+2026-11-28 17:12:44.424 CST [3975] LOG:  checkpoint complete: wrote 68 buffers (0.8%); 0 WAL file(s) added, 0 removed, 1 recycled; write=25.363 s, sync=0.765 s, total=26.299 s; sync files=63, longest=0.687 s, average=0.013 s; distance=15000
+== FIN (fallo=False). Salida guardada en C:\Users\luvia\edge-db\results\raw\postgres\PG_escala_salida.txt ==

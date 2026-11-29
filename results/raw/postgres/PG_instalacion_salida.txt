@@ -1,0 +1,47 @@
+﻿
+== 2026-11-28T20:53:37.4011850-06:00 PASO 1: copiar script de instalacion ==
+== 2026-11-28T20:53:37.8071121-06:00 PASO 2: instalar PostgreSQL por apt y acotarlo ==
+[sudo] password for edgelab: 
+edgSorry, try again.
+e[sudo] password for edgelab: 
+ANTES:
+sin_paquetes_postgres
+Mem:             415         153         228           3          87         261
+/dev/mmcblk0p2   57G  2.3G   52G   5% /
+
+Fetched 356 kB in 1s (375 kB/s)
+Reading package lists...
+performing post-bootstrap initialization ... ok
+
+syncing data to disk ... ok
+
+
+
+Setting up postgresql (17+278+deb13u1) ...
+
+Processing triggers for man-db (2.13.1-1) ...
+
+Processing triggers for libc-bin (2.41-12+rpt1+deb13u4) ...
+
+PAQUETES_INSTALADOS:
+libpq5:arm64 17.12-0+deb13u1
+postgresql 17+278+deb13u1
+postgresql-17 17.12-0+deb13u1
+postgresql-client-17 17.12-0+deb13u1
+postgresql-client-common 278+deb13u1
+postgresql-common 278+deb13u1
+postgresql-common-dev 278+deb13u1
+CLUSTERS:
+Ver Cluster Port Status Owner    Data directory              Log file
+[32m17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log[0m
+CREATE ROLE
+CREATE DATABASE
+AJUSTES_ACTIVOS:
+17.12 (Debian 17.12-0+deb13u1)
+64MB
+4MB
+20
+localhost
+SERVICIO_AL_ARRANQUE: enabled
+Mem:             415         168         139          21         185         246
+FIN_INSTALACION
