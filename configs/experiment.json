@@ -1,0 +1,39 @@
+{
+  "nota": "PROVISIONALES PARA EL PILOTO (propuestos por la IA el 2026-11-28 con base en el baseline G0 y fuentes citadas en results/raw/g0/G0_limites_propuestos.md; la estudiante delego la eleccion y debe aceptarlos). Se revisan tras el piloto, y los limites de seguridad solo se bajan sin justificacion adicional. op_timeout_ms sigue en null hasta medir latencias en el piloto. No son resultados.",
+  "dataset": {
+    "seed": 20261128,
+    "documents": 50000,
+    "sizes": [
+      1000,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "file": "dataset/orders_master.jsonl",
+    "manifest": "dataset/manifest.json"
+  },
+  "q2": {
+    "start": "2025-03-01T00:00:00Z",
+    "end": "2025-07-01T00:00:00Z",
+    "status": "completed",
+    "limit": 1000
+  },
+  "run": {
+    "clients": 1,
+    "warmup_s": 30,
+    "measure_s": 60,
+    "cooldown_s": 120,
+    "op_timeout_ms": null
+  },
+  "limits": {
+    "max_temp_c": 75,
+    "stale_after_s": 10,
+    "abort_on_undervoltage": true
+  },
+  "device": {
+    "host": null,
+    "user": "edgelab",
+    "port": 22
+  }
+}

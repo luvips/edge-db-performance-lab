@@ -1,0 +1,53 @@
+{
+  "dataset_id": "orders-s20261128-g1",
+  "generator_version": "1",
+  "seed": 20261128,
+  "documents": 50000,
+  "items": 150077,
+  "logical_bytes": 26483809,
+  "sha256": "452992c7d843d318aa2b23ea750c1a4efba5a857ed313128e86d4c64e7c51b95",
+  "file": "orders_master.jsonl",
+  "python": "3.14.0",
+  "countries": 12,
+  "categories": 8,
+  "status_counts": {
+    "completed": 35204,
+    "pending": 4958,
+    "refunded": 4862,
+    "cancelled": 4976
+  },
+  "timestamp_min": "2025-01-01T00:15:17Z",
+  "timestamp_max": "2025-12-31T23:52:04Z",
+  "prefixes": {
+    "1000": {
+      "documents": 1000,
+      "items": 3051,
+      "logical_bytes": 533068,
+      "sha256": "b4d925b4260f283650761cfe64bfc6009759e4cb2cc594ba26f8a2ffd57cb775"
+    },
+    "5000": {
+      "documents": 5000,
+      "items": 15109,
+      "logical_bytes": 2654288,
+      "sha256": "692584294538806f1c75d4fcdf8ebaf9cb6efdc44ec4a2af3541d67979d3bcf8"
+    },
+    "10000": {
+      "documents": 10000,
+      "items": 30041,
+      "logical_bytes": 5298891,
+      "sha256": "705dbb5acaf6289ed4e5f7b602ed158f14ad4d85661138ea100c6a01e5af59a3"
+    },
+    "25000": {
+      "documents": 25000,
+      "items": 75117,
+      "logical_bytes": 13247572,
+      "sha256": "c9070be8298f89e3358f1a4684258537316a9d01526d34333446e1d603d201f1"
+    },
+    "50000": {
+      "documents": 50000,
+      "items": 150077,
+      "logical_bytes": 26483809,
+      "sha256": "452992c7d843d318aa2b23ea750c1a4efba5a857ed313128e86d4c64e7c51b95"
+    }
+  }
+}
