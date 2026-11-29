@@ -1,33 +1,47 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{booktabs,geometry,hyperref}
 \geometry{margin=2.3cm}
-\title{Adenda extemporánea: PostgreSQL a 5\,000 y 25\,000 documentos}
+\title{Adenda extemporánea: matriz completa de resultados}
 \author{EDGE-DB Performance Lab}\date{29 de noviembre de 2026}
 \begin{document}\maketitle
 \section*{Alcance}
-Estas mediciones se hicieron \textbf{después de la fecha de entrega} y no forman parte del reporte entregado a tiempo. Usan el mismo protocolo final (un cliente, cooldown de 10~s y reposo térmico $\le 46$~°C), la misma placa sin disipador y solo PostgreSQL 17.12. Con $n=3$ por celda a 5\,000 y 25\,000 documentos, son \textbf{exploratorias}. MongoDB no se midió en estos tamaños.
-\begin{table}[h]\centering\small
-\begin{tabular}{lrrrrrrr}\toprule
-Consulta & Docs & $n$ & qps & p50 ms & p95 ms & IQR p95 & T máx °C\\\midrule
-Q1 & 5\,000 & 3 & 3.166 & 312 & 330 & 7 & 50.5\\
-Q1 & 10\,000 & 5 & 1.600 & 611 & 641 & 7 & 52.1\\
-Q1 & 25\,000 & 3 & 0.608 & 1609 & 1653 & 3 & 53.7\\
-Q1 & 50\,000 & 5 & 0.273 & 3283 & 4640 & 371 & 55.3\\
+Estas mediciones se hicieron \textbf{después de la fecha de entrega} y no forman parte del reporte entregado a tiempo, que cubre solo 10\,000 y 50\,000 documentos. Con el mismo protocolo final (un cliente, cooldown de 10~s y reposo térmico $\le 46$~°C) y la misma placa sin disipador, se completó la matriz: 1\,000, 5\,000, 10\,000, 25\,000 y 50\,000 documentos, Q1 y Q2, en MongoDB 7.3.4 y PostgreSQL 17.12, con $n=5$ repeticiones válidas en las 20 celdas y ninguna corrida excluida. Las celdas marcadas con $^{*}$ son nuevas o se completaron después de la entrega. Las repeticiones añadidas provienen de otra sesión: los motores se desinstalaron y reinstalaron en la misma placa entre sesiones (DEV-004).
+{\footnotesize
+\begin{table}[h]\centering
+\begin{tabular}{llrrrrrrrr}\toprule
+Consulta & Motor & Docs & $n$ & qps & p50 ms & p95 ms & IQR p95 & T máx °C & Escr. MB\\\midrule
+Q1 & MongoDB & 1\,000$^{*}$ & 5 & 12.317 & 78 & 95 & 3 & 48.3 & 1.2\\
+Q1 & PostgreSQL & 1\,000$^{*}$ & 5 & 10.350 & 94 & 121 & 2 & 48.3 & 1.0\\
+Q1 & MongoDB & 5\,000$^{*}$ & 5 & 2.883 & 334 & 409 & 1 & 49.9 & 1.6\\
+Q1 & PostgreSQL & 5\,000$^{*}$ & 5 & 3.183 & 311 & 330 & 2 & 49.9 & 0.2\\
+Q1 & MongoDB & 10\,000 & 5 & 1.533 & 643 & 673 & 15 & 51.5 & 1.3\\
+Q1 & PostgreSQL & 10\,000 & 5 & 1.600 & 611 & 641 & 7 & 51.5 & 4.8\\
+Q1 & MongoDB & 25\,000$^{*}$ & 5 & 0.625 & 1575 & 1599 & 7 & 51.5 & 2.3\\
+Q1 & PostgreSQL & 25\,000$^{*}$ & 5 & 0.600 & 1613 & 1657 & 16 & 53.7 & 55.3\\
+Q1 & MongoDB & 50\,000$^{*}$ & 5 & 0.313 & 3142 & 3160 & 15 & 51.5 & 2.6\\
+Q1 & PostgreSQL & 50\,000 & 5 & 0.273 & 3283 & 4640 & 371 & 54.8 & 1\,145\\
 \midrule
-Q2 & 5\,000 & 3 & 11.100 & 89 & 118 & 2 & 48.9\\
-Q2 & 10\,000 & 5 & 7.583 & 127 & 160 & 12 & 49.9\\
-Q2 & 25\,000 & 3 & 3.992 & 247 & 279 & 2 & 51.0\\
-Q2 & 50\,000 & 3 & 2.260 & 438 & 474 & 6 & 51.5\\
+Q2 & MongoDB & 1\,000$^{*}$ & 5 & 27.033 & 34 & 59 & 1 & 47.8 & 1.4\\
+Q2 & PostgreSQL & 1\,000$^{*}$ & 5 & 28.666 & 32 & 59 & 3 & 46.2 & 0.2\\
+Q2 & MongoDB & 5\,000$^{*}$ & 5 & 8.517 & 113 & 141 & 2 & 49.4 & 1.2\\
+Q2 & PostgreSQL & 5\,000$^{*}$ & 5 & 11.366 & 84 & 116 & 17 & 48.9 & 0.2\\
+Q2 & MongoDB & 10\,000 & 5 & 5.933 & 162 & 205 & 38 & 49.9 & 1.9\\
+Q2 & PostgreSQL & 10\,000 & 5 & 7.583 & 127 & 160 & 12 & 49.9 & 0.2\\
+Q2 & MongoDB & 25\,000$^{*}$ & 5 & 3.308 & 298 & 330 & 3 & 51.0 & 2.6\\
+Q2 & PostgreSQL & 25\,000$^{*}$ & 5 & 4.000 & 246 & 277 & 5 & 51.0 & 0.4\\
+Q2 & MongoDB & 50\,000$^{*}$ & 5 & 1.840 & 525 & 617 & 97 & 51.5 & 2.9\\
+Q2 & PostgreSQL & 50\,000$^{*}$ & 5 & 2.267 & 438 & 474 & 9 & 51.5 & 0.4\\
 \bottomrule
 \end{tabular}
-\caption{PostgreSQL, un cliente: mediana por celda. 5\,000 y 25\,000 son entrega extemporánea ($n=3$).}\end{table}
+\caption{Mediana por celda, un cliente. T máx: temperatura máxima mediana; Escr.: escritura a la microSD por corrida.}\end{table}}
 \section*{Qué aporta}
 \begin{itemize}
-\item \textbf{Q1 crece de forma casi proporcional al volumen} de 5\,000 a 25\,000 documentos (p50 de 312 a 1\,609~ms, unos 63~ms por cada 1\,000 documentos). Q2 crece menos que lineal.
-\item \textbf{La escritura a la microSD de Q1 salta entre 25\,000 y 50\,000 documentos:} 4,8~MB por corrida a 10\,000, 18,7~MB a 25\,000 y 1\,145~MB a 50\,000. La cola de latencia de PostgreSQL aparece junto con ese salto (p95/p50 de 1,03 a 25\,000 y de 1,41 a 50\,000). Es una asociación observada.
-\item \textbf{Temperatura:} máximos de 48,9 a 53,7~°C en las celdas nuevas, sin \textit{throttling}.
-\item \textbf{Contraste con las estimaciones por cálculo:} Q1 se estimó con errores de 2\% o menos en p50; Q2 a 5\,000 se subestimó $\approx$17\% (ver \texttt{docs/validacion\_estimaciones.md}).
+\item \textbf{Q1 es lineal en el volumen en ambos motores:} desde 5\,000 documentos cuesta $\approx$61 a 67~ms por cada 1\,000 documentos; a 1\,000 el costo por documento es mayor (78 y 94~ms), por la parte fija de cada consulta. \textbf{Q2 crece menos que lineal:} al multiplicar el volumen por 50, la latencia mediana sube $\approx$15,4$\times$ en MongoDB (34 a 525~ms) y $\approx$13,8$\times$ en PostgreSQL (32 a 438~ms).
+\item \textbf{Comparación de medianas:} en Q1, MongoDB es más rápido a 1\,000 documentos (78 frente a 94~ms), PostgreSQL es 5 a 7\% más rápido a 5\,000 y 10\,000, y MongoDB es 2 a 4\% más rápido a 25\,000 y 50\,000. En Q2, PostgreSQL tiene menor mediana y menor p95 en los cinco tamaños.
+\item \textbf{La escritura a la microSD de PostgreSQL en Q1 crece con el volumen:} 0,2~MB por corrida a 5\,000, 4,8~MB a 10\,000, 55~MB a 25\,000 y 1\,145~MB a 50\,000. MongoDB escribió de 1,2 a 2,9~MB en todos los tamaños. La cola de latencia de PostgreSQL aparece con el salto a 50\,000 (p95 de 4\,640 frente a 3\,283~ms de mediana). Es una asociación observada; la causa no se verificó.
+\item \textbf{Temperatura:} el máximo absoluto fue de 56,4~°C (PostgreSQL, Q1, 25\,000 documentos), por encima de los 55,3~°C citados en el reporte entregado, con $\approx$29~°C de margen al límite de 85~°C y sin \textit{throttling}.
+\item \textbf{Alcance:} algunas celdas combinan repeticiones de dos sesiones, con el motor reinstalado entre ellas: MongoDB a 50\,000, y PostgreSQL a 5\,000, a 25\,000 y en Q2 a 50\,000. No se puede descartar un efecto de sesión, aunque los IQR son pequeños.
 \end{itemize}
-\section*{Pendiente}
-MongoDB a 1\,000, 5\,000 y 25\,000 documentos, PostgreSQL a 1\,000 documentos, concurrencia, energía y segunda placa. Registrado en DEV-004.
+\section*{Sigue sin medirse}
+Concurrencia mayor que uno, energía y segunda placa con disipador. Registrado en DEV-004.
 \end{document}
