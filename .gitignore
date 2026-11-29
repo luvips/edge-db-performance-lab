@@ -1,0 +1,8 @@
+# Binarios de terceros y copias de motores: NO se versionan (se registran por URL y SHA-256 en results/raw/mongo_candidates/)
+artifacts/
+# Python
+__pycache__/
+.pytest_cache/
+*.egg-info/
+# Dataset maestro: reproducible desde la semilla; se versiona el manifiesto (hashes), no el JSONL
+dataset/*.jsonl

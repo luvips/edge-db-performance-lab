@@ -1,0 +1,25 @@
+[project]
+name = "edgebench"
+version = "0.1.0"
+description = "Benchmark externo de MongoDB y PostgreSQL JSONB en Raspberry Pi Zero 2 W"
+requires-python = ">=3.10"
+dependencies = []  # El núcleo usa solo la biblioteca estándar; los controladores son opcionales.
+
+[project.optional-dependencies]
+engines = ["pymongo", "psycopg[binary]"]
+dev = ["pytest"]
+
+[project.scripts]
+edgebench = "edgebench.cli:main"
+edgescope = "edgebench.ui.app:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
