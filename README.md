@@ -20,7 +20,7 @@ Proyecto de la materia Bases de Datos en la Nube (UPCH). Autora: Luvia Magali Hi
 | `auditoria/` | Registro de intervenciones de IA y verificaciones, plan de factibilidad y evidencia de hardware. La revisión humana (R-064) está pendiente |
 | `docs/` | Herramientas de IA usadas, prompts importantes y validación de estimaciones |
 | `knowledge/` | Contexto y plan de investigación que guiaron la implementación |
-| `reporte/` | Reporte (LaTeX, tablas, figuras y PDF) y adenda extemporánea |
+| `reporte/` | Reporte entregado (LaTeX y PDF), adenda extemporánea y `reporte/completo/` (versión ampliada con las 20 celdas, n=5) |
 | `.claude/agents/` | Plantilla genérica de agentes por especificaciones; no hay registro de que haya intervenido en los resultados |
 
 ## Reproducir

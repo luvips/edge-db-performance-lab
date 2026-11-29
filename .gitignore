@@ -21,3 +21,12 @@ reporte/*.synctex.gz
 # Material del curso que no es propio (se cita por nombre y version)
 *Playbook*.pdf
 Claude outputs/
+reporte/*.tmp
+reporte/completo/*.aux
+reporte/completo/*.log
+reporte/completo/*.fls
+reporte/completo/*.fdb_latexmk
+reporte/completo/*.out
+reporte/completo/*.gf
+reporte/completo/*.toc
+reporte/completo/*.tmp
