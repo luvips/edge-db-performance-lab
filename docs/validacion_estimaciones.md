@@ -12,4 +12,4 @@ Antes de medir 5 000 y 25 000 documentos se estimaron por cálculo (Q1 proporcio
 - **Q1 se estimó muy bien** (errores de p50 de 2 % o menos): confirma un costo casi proporcional al volumen en 5 000 a 25 000 documentos.
 - **Q2 a 5 000 se subestimó** (el p50 medido queda en el extremo superior del rango): hay costos fijos a tamaños pequeños que el modelo de potencia no captura.
 - **El punto donde PostgreSQL empieza a escribir a disco en Q1 no está entre 10 000 y 25 000** (inferencia hecha con datos de un tercero, que no se confirmó). La escritura medida por corrida fue 4,8 MB (10 000), 18,7 MB (25 000) y 1 145 MB (50 000): el salto ocurre entre 25 000 y 50 000.
-- Las estimaciones para MongoDB (1 000, 5 000 y 25 000) y para PostgreSQL a 1 000 siguen sin contrastar con mediciones.
+- MongoDB (1 000, 5 000 y 25 000) y PostgreSQL a 1 000 se midieron después con n=5 (ver `reporte/adenda_extemporanea.pdf`). Las cifras estimadas para esas celdas no se conservaron en el repositorio, por lo que no se contrastan aquí: los valores medidos sustituyen a cualquier estimación.
