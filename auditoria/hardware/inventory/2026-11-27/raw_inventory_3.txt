@@ -1,0 +1,105 @@
+edgelab@edge-db:~ $ bash <<'EOF' 2>&1 | tee ~/raw_inventory_3.txt
+sh_run() { printf '\n=== $ %s ===\n' "$1"; bash -c "$1" 2>&1; printf '[exit=%s]\n' "$?"; }
+printf 'timestamp_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+sh_run 'cat /etc/rpi-issue'
+sh_run 'uptime; timedatectl'
+sh_run 'ip -br addr'
+sh_run 'for f in name manfid oemid date serial hwrev fwrev; do printf "%s: " "$f"; cat /sys/block/mmcblk0/device/$f 2>&1; done'
+sh_run 'cat /boot/firmware/config.txt'
+sh_run 'cat /boot/firmware/cmdline.txt'
+EOF
+timestamp_utc=2026-11-28T05:48:33Z
+
+=== $ cat /etc/rpi-issue ===
+Raspberry Pi reference 2026-10-06
+Generated using pi-gen, https://github.com/RPi-Distro/pi-gen, b2cd98a9ee08a31ef7d0110ed09f2492bbd972ec, stage2
+[exit=0]
+
+=== $ uptime; timedatectl ===
+ 23:48:33 up  1:05,  2 users,  load average: 0.14, 0.05, 0.01
+               Local time: Fri 2026-11-27 23:48:33 CST
+           Universal time: Sat 2026-11-28 05:48:33 UTC
+                 RTC time: n/a
+                Time zone: America/Mexico_City (CST, -0600)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+[exit=0]
+
+=== $ ip -br addr ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+usb0             UP             10.12.194.1/28
+wlan0            UP             192.168.100.16/24 2806:262:3482:8600:f79c:a36:45f6:3fd6/64 fe80::a563:2476:4aaa:3fb8/64
+[exit=0]
+
+=== $ for f in name manfid oemid date serial hwrev fwrev; do printf "%s: " "$f"; cat /sys/block/mmcblk0/device/$f 2>&1; done ===
+name: SD
+manfid: 0x00001d
+oemid: 0x4144
+date: 03/2026
+serial: 0xe91014de
+hwrev: 0x1
+fwrev: 0x0
+[exit=0]
+
+=== $ cat /boot/firmware/config.txt ===
+# For more options and information see
+# http://rptl.io/configtxt
+# Some settings may impact device functionality. See link above for details
+
+# Uncomment some or all of these to enable the optional hardware interfaces
+#dtparam=i2c_arm=on
+#dtparam=i2s=on
+#dtparam=spi=on
+
+# Enable audio (loads snd_bcm2835)
+dtparam=audio=on
+
+# Additional overlays and parameters are documented
+# /boot/firmware/overlays/README
+
+# Automatically load overlays for detected cameras
+camera_auto_detect=1
+
+# Automatically load overlays for detected DSI displays
+display_auto_detect=1
+
+# Automatically load initramfs files, if found
+auto_initramfs=1
+
+# Enable DRM VC4 V3D driver
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2
+
+# Don't have the firmware create an initial video= setting in cmdline.txt.
+# Use the kernel's default instead.
+disable_fw_kms_setup=1
+
+# Run in 64-bit mode
+arm_64bit=1
+
+# Disable compensation for displays with overscan
+disable_overscan=1
+
+# Run as fast as firmware / board allows
+arm_boost=1
+
+[cm4]
+# Enable host mode on the 2711 built-in XHCI USB controller.
+# This line should be removed if the legacy DWC2 controller is required
+# (e.g. for USB device mode) or if USB support is not required.
+otg_mode=1
+
+[cm5]
+dtoverlay=dwc2,dr_mode=host
+
+[pi5]
+dtoverlay=nospi10
+
+[all]
+dtoverlay=dwc2,dr_mode=peripheral
+[exit=0]
+
+=== $ cat /boot/firmware/cmdline.txt ===
+console=serial0,115200 console=tty1 root=PARTUUID=c249943b-02 rootfstype=ext4 fsck.repair=yes rootwait ds=nocloud;i=rpi-imager-1795839861609 cfg80211.ieee80211_regdom=MX[exit=0]
+edgelab@edge-db:~ $

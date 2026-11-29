@@ -1,0 +1,14 @@
+# start_utc=2026-11-28T05:50:48Z duration_s=600 boot_id=6894969d-fd61-4a5f-ae1e-c9a6ccef5fa8
+# cpu_* = contadores acumulados de /proc/stat (jiffies): user,nice,system,idle,iowait,irq,softirq,steal; calcular deltas luego
+# end_utc=2026-11-28T06:01:35Z
+muestras: 600 | seq contiguas: True
+duracion (uptime) s: 645.6 | intervalo s min/mediana/max: 1.05/1.08/1.09
+temp_c: n=600 min/mediana/media/max = 36.5/37.6/37.60/38.6 (vacios: 0)
+arm_clock_hz: {'1000000000': 6, '600000000': 548, '700000000': 36, '599998000': 5, '699998000': 2, '600002000': 1, '700002000': 2}
+throttled: {'0x0': 600}
+MemAvailable kB min/mediana/max: 257632 260848.0 263552
+SwapFree kB valores distintos: ['424956']
+loadavg_1m max: 0.28
+CPU ocupada global media: 2.47 % (incluye el propio muestreador)
+CPU ocupada por muestra: max 4.8 % | p95 2.8 %
+deltas jiffies: user=1269 system=5023 iowait=4

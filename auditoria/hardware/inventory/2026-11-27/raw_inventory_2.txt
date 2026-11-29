@@ -1,0 +1,245 @@
+edgelab@edge-db:~ $ bash <<'EOF' 2>&1 | tee ~/raw_inventory.txt
+set -u
+run() { printf '\n=== $ %s ===\n' "$*"; "$@" 2>&1; printf '[exit=%s]\n' "$?"; }
+sh_run() { printf '\n=== $ %s ===\n' "$1"; bash -c "$1" 2>&1; printf '[exit=%s]\n' "$?"; }
+printf 'timestamp_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+run uname -a
+run uname -m
+run getconf LONG_BIT
+run dpkg --print-architecture
+run lscpu
+sh_run 'cat /etc/os-release'
+run free -h
+run swapon --show
+sh_run 'zramctl'
+run lsblk
+run df -h
+sh_run 'vcgencmd version'
+sh_run 'vcgencmd measure_temp'
+sh_run 'vcgencmd measure_clock arm'
+sh_run 'vcgencmd get_throttled'
+sh_run 'for f in /proc/pressure/cpu /proc/pressure/memory /proc/pressure/io; do echo "# $f"; cat "$f"; done'
+sh_run 'cat /proc/sys/kernel/random/boot_id'
+sh_run 'systemctl list-units --type=service --state=running --no-pager'
+sh_run 'systemctl list-timers --no-pager'
+sh_run 'pgrep -a "mongod|postgres" || echo "sin procesos mongod/postgres"'
+sh_run 'dpkg -l | grep -Ei "mongo|postgres" || echo "sin paquetes mongo/postgres"'
+sh_run 'systemctl status cloud-config.service --no-pager'
+sh_run 'journalctl -u cloud-config.service --no-pager | tail -40'
+EOF
+timestamp_utc=2026-11-28T05:46:32Z
+
+=== $ uname -a ===
+Linux edge-db 6.18.50+rpt-rpi-v8 #1 SMP PREEMPT Debian 1:6.18.50-1+rpt1 (2026-09-11) aarch64 GNU/Linux
+[exit=0]
+
+=== $ uname -m ===
+aarch64
+[exit=0]
+
+=== $ getconf LONG_BIT ===
+64
+[exit=0]
+
+=== $ dpkg --print-architecture ===
+arm64
+[exit=0]
+
+=== $ lscpu ===
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               ARM
+Model name:                              Cortex-A53
+Model:                                   4
+Thread(s) per core:                      1
+Core(s) per cluster:                     4
+Socket(s):                               -
+Cluster(s):                              1
+Stepping:                                r0p4
+Frequency boost:                         disabled
+CPU(s) scaling MHz:                      60%
+CPU max MHz:                             1000.0000
+CPU min MHz:                             600.0000
+BogoMIPS:                                38.40
+Flags:                                   fp asimd evtstrm crc32 cpuid
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                512 KiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Not affected
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+[exit=0]
+
+=== $ cat /etc/os-release ===
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+[exit=0]
+
+=== $ free -h ===
+               total        used        free      shared  buff/cache   available
+Mem:           415Mi       161Mi        91Mi       2.6Mi       217Mi       254Mi
+Swap:          414Mi          0B       414Mi
+[exit=0]
+
+=== $ swapon --show ===
+NAME       TYPE      SIZE USED PRIO
+/dev/zram0 partition 415M   0B  100
+[exit=0]
+
+=== $ zramctl ===
+NAME       ALGORITHM DISKSIZE DATA COMPR TOTAL STREAMS MOUNTPOINT
+/dev/zram0 zstd          415M   4K   69B   20K         [SWAP]
+[exit=0]
+
+=== $ lsblk ===
+NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop0         7:0    0  415M  0 loop
+mmcblk0     179:0    0 57.8G  0 disk
+├─mmcblk0p1 179:1    0  512M  0 part /boot/firmware
+└─mmcblk0p2 179:2    0 57.3G  0 part /
+zram0       254:0    0  415M  0 disk [SWAP]
+[exit=0]
+
+=== $ df -h ===
+Filesystem      Size  Used Avail Use% Mounted on
+udev             71M     0   71M   0% /dev
+tmpfs            84M  2.7M   81M   4% /run
+/dev/mmcblk0p2   57G  2.3G   52G   5% /
+tmpfs           208M     0  208M   0% /dev/shm
+tmpfs           5.0M  8.0K  5.0M   1% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+/dev/mmcblk0p1  505M   75M  430M  15% /boot/firmware
+tmpfs           208M     0  208M   0% /tmp
+tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs            42M  8.0K   42M   1% /run/user/1000
+[exit=0]
+
+=== $ vcgencmd version ===
+Sep 14 2026 14:50:41
+Copyright (c) 2012 Broadcom
+version a86983925695a7e63166327d7c002d64040ed31d (clean) (release) (start)
+[exit=0]
+
+=== $ vcgencmd measure_temp ===
+temp=37.6'C
+[exit=0]
+
+=== $ vcgencmd measure_clock arm ===
+frequency(48)=1000000000
+[exit=0]
+
+=== $ vcgencmd get_throttled ===
+throttled=0x0
+[exit=0]
+
+=== $ for f in /proc/pressure/cpu /proc/pressure/memory /proc/pressure/io; do echo "# $f"; cat "$f"; done ===
+# /proc/pressure/cpu
+cat: /proc/pressure/cpu: No such file or directory
+# /proc/pressure/memory
+cat: /proc/pressure/memory: No such file or directory
+# /proc/pressure/io
+cat: /proc/pressure/io: No such file or directory
+[exit=1]
+
+=== $ cat /proc/sys/kernel/random/boot_id ===
+6894969d-fd61-4a5f-ae1e-c9a6ccef5fa8
+[exit=0]
+
+=== $ systemctl list-units --type=service --state=running --no-pager ===
+  UNIT                       LOAD   ACTIVE SUB     DESCRIPTION
+  avahi-daemon.service       loaded active running Avahi mDNS/DNS-SD Stack
+  bluetooth.service          loaded active running Bluetooth service
+  cron.service               loaded active running Regular background program processing daemon
+  dbus.service               loaded active running D-Bus System Message Bus
+  getty@tty1.service         loaded active running Getty on tty1
+  NetworkManager.service     loaded active running Network Manager
+  polkit.service             loaded active running Authorization Manager
+  rpi-usb-gadget-ics.service loaded active running USB gadget ICS auto-switcher (client <-> shared)
+  ssh.service                loaded active running OpenBSD Secure Shell server
+  systemd-journald.service   loaded active running Journal Service
+  systemd-logind.service     loaded active running User Login Management
+  systemd-timesyncd.service  loaded active running Network Time Synchronization
+  systemd-udevd.service      loaded active running Rule-based Manager for Device Events and Files
+  user@1000.service          loaded active running User Manager for UID 1000
+  wpa_supplicant.service     loaded active running WPA supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+15 loaded units listed.
+[exit=0]
+
+=== $ systemctl list-timers --no-pager ===
+NEXT                            LEFT LAST                           PASSED UNIT                         ACTIVATES
+Sat 2026-11-28 00:00:00 CST    13min Fri 2026-11-27 22:48:56 CST 57min ago dpkg-db-backup.timer         dpkg-db-backup.service
+Sat 2026-11-28 00:50:50 CST  1h 4min Fri 2026-11-27 23:06:27 CST 40min ago logrotate.timer              logrotate.service
+Sat 2026-11-28 01:42:37 CST 1h 56min -                                   - rpi-zram-writeback.timer     rpi-zram-writeback.service
+Sat 2026-11-28 06:09:38 CST       6h Fri 2026-11-27 22:50:02 CST 56min ago apt-daily-upgrade.timer      apt-daily-upgrade.service
+Sat 2026-11-28 06:47:07 CST       7h Mon 2026-10-05 18:28:20 CST         - man-db.timer                 man-db.service
+Sat 2026-11-28 07:18:50 CST       7h Mon 2026-10-05 18:28:20 CST         - apt-daily.timer              apt-daily.service
+Sat 2026-11-28 22:57:57 CST      23h Fri 2026-11-27 22:57:57 CST 48min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2026-11-29 03:10:50 CST 1 day 3h Fri 2026-11-27 22:48:56 CST 57min ago e2scrub_all.timer            e2scrub_all.service
+Mon 2026-11-30 01:24:58 CST   2 days Fri 2026-11-27 23:03:47 CST 42min ago fstrim.timer                 fstrim.service
+
+9 timers listed.
+Pass --all to see loaded but inactive timers, too.
+[exit=0]
+
+=== $ pgrep -a "mongod|postgres" || echo "sin procesos mongod/postgres" ===
+sin procesos mongod/postgres
+[exit=0]
+
+=== $ dpkg -l | grep -Ei "mongo|postgres" || echo "sin paquetes mongo/postgres" ===
+sin paquetes mongo/postgres
+[exit=0]
+
+=== $ systemctl status cloud-config.service --no-pager ===
+● cloud-config.service - Cloud-init: Config Stage
+     Loaded: loaded (/usr/lib/systemd/system/cloud-config.service; enabled; preset: enabled)
+     Active: active (exited) since Mon 2026-10-05 18:38:33 CST; 1 month 22 days ago
+ Invocation: b5a50ae7063b40feb426329de1722710
+    Process: 1014 ExecStart=sh -c echo "start" | nc -Uu -W1 /run/cloud-init/share/config.sock -s /run/cloud-init/share/config-return.sock | sh (code=exited, status=0/SUCCESS)
+   Main PID: 1014 (code=exited, status=0/SUCCESS)
+        CPU: 47ms
+
+Oct 05 18:38:33 edge-db systemd[1]: Starting cloud-config.service - Cloud-init: Config Stage...
+Oct 05 18:38:33 edge-db sh[1017]: Completed socket interaction for boot stage config
+Oct 05 18:38:33 edge-db systemd[1]: Finished cloud-config.service - Cloud-init: Config Stage.
+[exit=0]
+
+=== $ journalctl -u cloud-config.service --no-pager | tail -40 ===
+Oct 05 18:38:33 edge-db systemd[1]: Starting cloud-config.service - Cloud-init: Config Stage...
+Oct 05 18:38:33 edge-db sh[1017]: Completed socket interaction for boot stage config
+Oct 05 18:38:33 edge-db systemd[1]: Finished cloud-config.service - Cloud-init: Config Stage.
+[exit=0]
+edgelab@edge-db:~ $

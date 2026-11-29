@@ -1,0 +1,19 @@
+# Salida pegada por la estudiante en chat el 2026-11-27 ~23:39 (no capturada por script; transcripción literal).
+# Comandos: cat /etc/rpi-issue; uname -r; vcgencmd version; dpkg-query -W rpi-usb-gadget
+edgelab@edge-db:~ $ cat /etc/rpi-issue
+uname -r
+vcgencmd version
+dpkg-query -W rpi-usb-gadget
+Raspberry Pi reference 2026-10-06
+Generated using pi-gen, https://github.com/RPi-Distro/pi-gen, b2cd98a9ee08a31ef7d0110ed09f2492bbd972ec, stage2
+6.18.50+rpt-rpi-v8
+Sep 14 2026 14:50:41
+Copyright (c) 2012 Broadcom
+version a86983925695a7e
+# (sin salida visible para dpkg-query rpi-usb-gadget en lo pegado)
+
+# Segunda salida pegada por la estudiante (2026-11-27 ~23:40). Transcripción literal.
+rpi-usb-gadget  1.0.6
+edgelab@edge-db:~ $ dpkg -l | grep -i gadget
+ii  rpi-usb-gadget                       1.0.6                                arm64        USB gadget setup for Raspberry Pi OS
+edgelab@edge-db:~ $
