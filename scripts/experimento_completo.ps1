@@ -9,8 +9,8 @@
 # Seguridad: cualquier corrida que no termine 'completed' DETIENE todo y deja el motor instalado para inspeccionarlo (no se purga nada).
 # Las celdas completadas aqui provienen de OTRA sesion (motor reinstalado): se documenta como entrega extemporanea (DEV-004).
 param(
-    [ValidateSet("Faltantes", "Todo")][string]$Preset = "Faltantes",
-    [switch]$DryRun, [switch]$SoloMongo, [switch]$SoloPG, [switch]$IgnorarUSB,
+    [ValidateSet("Faltantes", "Todo", "Reanudar")][string]$Preset = "Faltantes",
+    [switch]$DryRun, [switch]$PgYaInstalado, [switch]$SoloMongo, [switch]$SoloPG, [switch]$IgnorarUSB,
     [string]$Pi = "edgelab@192.168.100.16"
 )
 $ErrorActionPreference = "Continue"
@@ -29,11 +29,15 @@ New-Item -ItemType Directory -Force -Path $outDir, $tmpDir, $pgArt, $evPg, $evMo
 $master = Join-Path $outDir "experimento_completo_$stamp.txt"
 $script:pw = ""
 function Log($t) { $s = "$t"; if ($script:pw) { $s = $s.Replace($script:pw, "***") }; $s = $s -replace "postgresql://[^@\s]*@", "postgresql://***@"; $s | Out-File -FilePath $master -Append -Encoding utf8; Write-Host $s }
-function PiCmd($cmd) { ssh -o BatchMode=yes $Pi $cmd 2>&1 | ForEach-Object { ("$_" -replace "`r", "") } }
+function PiCmd($cmd) { ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=3 $Pi $cmd 2>&1 | ForEach-Object { ("$_" -replace "`r", "") } }
 
 # ---------- plan ----------
 function P($m, $s, $ms, $ri, $rf, $q) { return @{ Motor = $m; Size = $s; MeasureS = $ms; RepIni = $ri; Reps = $rf; Q = $q } }
-if ($Preset -eq "Faltantes") {
+if ($Preset -eq "Reanudar") {
+    # Tras el corte del 2026-11-29: PostgreSQL sigue instalado en la Pi; faltan 5k Q2 r5, 25k r4-r5 y 50k Q2 r1-r2.
+    $PgYaInstalado = $true
+    $plan = @((P "pg" 5000 60 5 5 "Q2"), (P "pg" 25000 120 4 5 ""), (P "pg" 50000 150 1 2 "Q2"))
+} elseif ($Preset -eq "Faltantes") {
     $plan = @(
         (P "mongo" 1000 60 1 5 ""), (P "mongo" 5000 60 1 5 ""), (P "mongo" 25000 120 1 5 ""), (P "mongo" 50000 150 4 5 ""),
         (P "pg" 1000 60 1 5 ""), (P "pg" 5000 60 4 5 ""), (P "pg" 25000 120 4 5 ""), (P "pg" 50000 150 1 2 "Q2")
@@ -159,6 +163,7 @@ try {
     # ======================= POSTGRESQL =======================
     if ($motores -contains "pg") {
         Log "`n######## $(Get-Date -Format o) FASE POSTGRESQL ########"
+        if (-not $PgYaInstalado) {
         Respaldar @((Join-Path $evPg "PG_instalacion_salida.txt"))
         $dbpw = -join ((48..57) + (65..90) + (97..122) | Get-Random -Count 20 | ForEach-Object { [char]$_ })
         "postgresql://edgebench:$dbpw@127.0.0.1:5433/edgebench" | Out-File -FilePath (Join-Path $pgArt "dsn.txt") -Encoding ascii
@@ -170,6 +175,7 @@ try {
         if ($r.Code -ne 0 -or $v -notmatch "AJUSTES_ACTIVOS" -or $v -notmatch "17\.") { Abortar "La instalacion de PostgreSQL no se confirmo (codigo $($r.Code))." }
         Log "ok: PostgreSQL instalado"
         Start-Sleep -Seconds 30
+        } else { Log "PostgreSQL ya instalado: se omite la instalacion y se usa artifacts\pg\dsn.txt" }
 
         foreach ($p in ($plan | Where-Object { $_.Motor -eq "pg" })) {
             $a = "-Size $($p.Size) -MeasureS $($p.MeasureS) -RepInicial $($p.RepIni) -Reps $($p.Reps) -Etiqueta comp_$stamp"
