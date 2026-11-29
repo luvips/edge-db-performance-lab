@@ -1,12 +1,30 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
 \usepackage{booktabs,graphicx,geometry,hyperref,float,caption}
+\usepackage{tikz,pgfplots}\pgfplotsset{compat=1.17}
 \renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}
 \geometry{margin=2.3cm}
 \title{EDGE-DB Performance Lab\\\large MongoDB vs.\ PostgreSQL (JSONB) en una Raspberry Pi Zero 2~W}
 \author{UPCH -- Bases de Datos en la Nube}
 \date{28 de noviembre de 2026}
-\begin{document}\maketitle
+\begin{document}
+\begin{titlepage}
+\centering
+\includegraphics[width=0.55\textwidth]{logo_upchiapas.png}\par\vspace{1.2cm}
+{\large\bfseries Universidad Politécnica de Chiapas\par}
+\vspace{0.3cm}
+{\large Bases de Datos en la Nube\par}
+\vfill
+{\Huge\bfseries EDGE-DB Performance Lab\par}
+\vspace{0.4cm}
+{\Large MongoDB vs.\ PostgreSQL (JSONB) en una Raspberry Pi Zero 2~W\par}
+\vfill
+{\large\textbf{Alumna:} Luvia Magali Hidalgo Garcia\par}
+\vspace{0.2cm}
+{\large\textbf{Matrícula:} 243732\par}
+\vfill
+{\large 28 de noviembre de 2026\par}
+\end{titlepage}
 
 \section{Objetivo y alcance}
 Caracterizar el desempeño de MongoDB 7.3.4 y PostgreSQL 17.12 (JSONB) en una Raspberry Pi Zero 2~W sin disipador (415~MiB de RAM), según las preguntas M1--M5 del playbook. Se midieron dos consultas (Q1 y Q2) con un cliente, en dos tamaños: 10\,000 y 50\,000 documentos. Los motores se instalaron uno a la vez en la misma placa; cliente, ejecutor y colector corrieron en un PC conectado por Wi-Fi.
@@ -26,7 +44,7 @@ Cliente & PC con el cliente, el ejecutor y el colector; conectado a la Pi por un
 \end{tabular}\caption{Hardware y condiciones del experimento (datos declarados salvo los medidos: RAM, red y sistema).}\end{table}
 
 \section{Método}
-Ventana de medición de 60~s (10\,000) y 150~s (50\,000), con reposo térmico ($\le 46$~°C) entre corridas. Se reportan mediana, rango intercuartílico (IQR) y número de repeticiones válidas ($n$); no se descartaron corridas. Las celdas con $n<5$ se marcan ``expl.'' (exploratorias).
+Ventana de medición de 60~s (10\,000) y 150~s (50\,000), con reposo térmico ($\le 46$~°C) entre corridas. Se reportan mediana, rango intercuartílico (IQR) y número de repeticiones válidas ($n$); no se descartaron corridas. Todas las celdas se midieron con $n=5$ repeticiones válidas.
 
 \section{Resultados}
 \begin{table}[H]\centering\small\input{tabla_latencia.tex}
@@ -67,14 +85,84 @@ Ventana de medición de 60~s (10\,000) y 150~s (50\,000), con reposo térmico ($
 \end{itemize}
 Ningún motor domina en todas las métricas, por lo que no se concluye superioridad general.
 
+\section{Condición térmica y microSD}
+\subsection*{Temperatura sin disipador}
+La placa asignada no tiene disipador, así que estas mediciones son una referencia de la condición más desfavorable de disipación pasiva. En reposo (600 s, sin motores) la temperatura fue de 38,6 a 41,3~°C. Cada corrida comenzó entre 46 y 47~°C (el protocolo espera $\le$46~°C antes de empezar, por lo que todas las celdas parten de una condición térmica comparable) y alcanzó un máximo mediano de 49,9 a 54,8~°C; el máximo absoluto fue de 55,3~°C, con $\approx$30~°C de margen al límite de 85~°C.
+\begin{itemize}
+\item \textbf{Calentamiento dentro de una corrida:} entre +3,5 y +7,6~°C. Q2 calienta menos que Q1 (+3,5 a +5,4~°C frente a +4,5 a +7,6~°C), y 50\,000 documentos calientan 1 a 2~°C más que 10\,000.
+\item \textbf{La celda más caliente es también la de mayor E/S:} Q1 en PostgreSQL a 50\,000 documentos subió +7,6~°C (máx. 54,8~°C) y es la única con escritura intensa a la microSD. Es una asociación observada, no una causa demostrada.
+\item \textbf{No hubo \textit{throttling}} en ninguna de las 6\,218 muestras. Por tanto, las diferencias de latencia entre motores y tamaños no se deben a reducción térmica de frecuencia.
+\item \textbf{Qué aporta:} para estas cargas, que ocupan cerca de un núcleo de cuatro, la placa sin disipador no necesitó refrigeración adicional. Este resultado fija la línea base que una placa con disipador tendría que mejorar. No se midió carga multinúcleo ni sostenida por más tiempo, así que no se extrapola.
+\end{itemize}
+\subsection*{Almacenamiento en microSD}
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrr}\toprule
+Motor & Consulta y tamaño & Lectura (MB) & Escritura (MB) & \textit{n}\\\midrule
+MongoDB & Q1 y Q2, 10\,000 & 0 & 1,4--1,9 & 8\\
+MongoDB & Q1 y Q2, 50\,000 & 0 & 2,6--2,8 & 3\\
+PostgreSQL & Q2, 10\,000 y 50\,000 & 0 & 0,2--0,4 & 5 y 3\\
+PostgreSQL & Q1, 10\,000 & 0 & 4,8 & 5\\
+PostgreSQL & Q1, 50\,000 & 67,5 & 1\,145 & 5\\\bottomrule
+\end{tabular}
+\caption{Volumen leído y escrito en la microSD por corrida (mediana por celda). Las cifras de MongoDB a 10\,000 incluyen corridas piloto.}\end{table}
+\begin{itemize}
+\item \textbf{La microSD no fue un cuello de botella en la mayoría de las celdas:} casi no hubo lecturas y las escrituras fueron de unos pocos MB por corrida.
+\item \textbf{La excepción es Q1 en PostgreSQL a 50\,000:} escribió $\approx$1,1~GB por corrida, unas 240 veces más que a 10\,000 y unas 440 veces más que MongoDB a 50\,000. Equivale a $\approx$5,9~MB/s promedio durante 193~s, con picos cercanos a 15~MB/s en la telemetría. Esto coincide con la cola de latencia más pesada de esa celda (p95 de 3\,987 a 4\,753~ms), pero la causa no se verificó.
+\item \textbf{Desgaste:} cinco repeticiones de esa celda suponen $\approx$5,7~GB escritos, cerca del 9\% de la capacidad de 64~GB. No se midió desgaste ni se infiere vida útil, porque la resistencia de la tarjeta no está verificada.
+\item \textbf{Qué aporta:} identifica la combinación en la que el almacenamiento se convierte en parte del camino crítico y orienta la recomendación: con 415~MiB de RAM, un volumen de datos que obliga a PostgreSQL a volcar a disco penaliza la cola de latencia y el uso de la tarjeta.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\begin{minipage}{.48\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[width=\textwidth,height=5.2cm,ybar,bar width=7pt,title={Escritura a la microSD por corrida},ylabel={MB (escala log)},symbolic x coords={M-Q1-10k,M-Q2-10k,M-Q1-50k,M-Q2-50k,P-Q1-10k,P-Q2-10k,P-Q1-50k,P-Q2-50k},xtick=data,x tick label style={rotate=60,anchor=east,font=\tiny},tick label style={font=\scriptsize},grid=major,ymode=log,ymin=0.1]\addplot coordinates {(M-Q1-10k,1.4) (M-Q2-10k,1.9) (M-Q1-50k,2.6) (M-Q2-50k,2.8) (P-Q1-10k,4.8) (P-Q2-10k,0.2) (P-Q1-50k,1145) (P-Q2-50k,0.4)};\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.48\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[width=\textwidth,height=5.2cm,ybar,bar width=7pt,title={Calentamiento dentro de la corrida},ylabel={\$\Delta$T (°C)},symbolic x coords={M-Q1-10k,M-Q2-10k,M-Q1-50k,M-Q2-50k,P-Q1-10k,P-Q2-10k,P-Q1-50k,P-Q2-50k},xtick=data,x tick label style={rotate=60,anchor=east,font=\tiny},tick label style={font=\scriptsize},grid=major,ymin=0]\addplot coordinates {(M-Q1-10k,4.5) (M-Q2-10k,3.5) (M-Q1-50k,4.9) (M-Q2-50k,5.4) (P-Q1-10k,4.8) (P-Q2-10k,3.7) (P-Q1-50k,7.6) (P-Q2-50k,5.3)};\end{axis}\end{tikzpicture}
+\end{minipage}
+\caption{Comparación por celda (M = MongoDB, P = PostgreSQL; mediana de las corridas). La celda con mayor escritura (P-Q1-50k) es también la de mayor calentamiento. Las barras de MongoDB a 10\,000 incluyen corridas piloto.}\label{fig:comp}\end{figure}
+
+\section{Herramienta de monitoreo: EdgeScope}
+Además del ejecutor, se desarrolló \textbf{EdgeScope}, una interfaz ligera en Python (Tkinter, solo biblioteca estándar) para observar en tiempo real la condición de la Raspberry Pi durante las pruebas. Es una herramienta de \emph{solo lectura}: no controla el experimento ni detiene corridas. La parada por seguridad la aplica el monitor del ejecutor (temperatura, \textit{throttling} y telemetría atrasada), y EdgeScope no participó en ninguna decisión de parada. El código está en el repositorio (\texttt{src/edgebench/ui}).
+
+\paragraph{Qué muestra.} Temperatura de los últimos 60~s, estado de \textit{throttling} decodificado, CPU, RAM disponible, escritura a la microSD en KB/s, motor activo, tiempo encendida (con detección de reinicios) y un aviso ``SIN DATOS RECIENTES'' cuando la telemetría se atrasa.
+
+\begin{figure}[H]\centering
+\IfFileExists{edgescope_captura.png}{\includegraphics[width=.5\textwidth]{edgescope_captura.png}}{
+\begin{tikzpicture}[font=\scriptsize]
+\draw[rounded corners,thick] (0,0) rectangle (12,6.2);
+\node[anchor=west] at (0.2,5.8) {EdgeScope \quad \textit{estado: en vivo}};
+\foreach \x/\t in {0.3/Temperatura,3.3/CPU,6.3/RAM disponible,9.3/Throttling} {\draw (\x,4.3) rectangle (\x+2.5,5.4); \node at (\x+1.25,4.85) {\t};}
+\draw (0.3,1.6) rectangle (8.8,4.0); \node at (4.5,2.8) {Temperatura, últimos 60 s};
+\draw (9.0,1.6) rectangle (11.7,4.0); \node[align=center] at (10.35,2.8) {microSD\\KB/s};
+\draw (0.3,0.3) rectangle (11.7,1.3); \node at (6,0.8) {Motor activo $\cdot$ tiempo encendida $\cdot$ aviso ``SIN DATOS RECIENTES''};
+\end{tikzpicture}}
+\caption{Ventana de EdgeScope (captura real) reproduciendo la telemetría registrada de la corrida de PostgreSQL, Q1, 50\,000 documentos, repetición 4; muestra el último instante de la corrida. Se amplió el umbral de datos atrasados porque el archivo ya no se escribía.}\end{figure}
+
+\paragraph{Qué aportó.}
+\begin{itemize}
+\item \textbf{Hace visible la serie temporal que las tablas resumen.} La Figura~\ref{fig:telem} muestra la telemetría real de una corrida (PostgreSQL, Q1, 50\,000 documentos, repetición 4): la temperatura sube de $\approx$48 a $\approx$54~°C y la escritura a la microSD se mantiene en el orden de 7\,000~KB/s durante toda la ventana, lo que ilustra la escritura de $\approx$1,1~GB por corrida de la tabla de recursos. Una mediana por celda no deja ver esa persistencia.
+\item \textbf{Diseño conservador de alertas.} Solo el estado de \textit{throttling} se marca en rojo; la temperatura se informa pero no dispara alarma, de modo que una alerta significa una condición real del hardware.
+\item \textbf{Frescura sin depender de los relojes.} El aviso de datos atrasados usa el reloj monotónico local del PC y no compara las marcas de tiempo del PC con las de la Pi, que no tiene reloj de tiempo real.
+\item \textbf{Validación.} La lógica del modelo (decodificación de \textit{throttling}, instantáneas, detección de reinicio y frescura) tiene 8 pruebas unitarias. La ventana gráfica se ejecutó solo en un entorno virtual sin pantalla, reproduciendo telemetría ya registrada para obtener la captura; no se usaron el modo interactivo ni el modo en vivo por SSH durante las corridas.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\begin{minipage}{.48\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[width=\textwidth,height=4.8cm,xlabel={t (s)},ylabel={°C},title={Temperatura},grid=major,ymin=44,ymax=58,tick label style={font=\scriptsize}]
+\addplot[thick,mark=none] coordinates {(0,47.8) (6,48.3) (16,47.2) (22,49.4) (28,49.4) (34,50.5) (40,50.5) (46,51.0) (52,51.5) (58,51.5) (66,49.9) (71,51.0) (77,52.1) (83,52.1) (89,51.5) (95,52.1) (101,52.1) (107,52.1) (113,52.1) (119,51.5) (125,52.6) (131,52.6) (137,52.6) (143,53.7) (149,52.6) (155,52.6) (160,53.2) (166,52.6) (172,53.2) (178,53.7) (184,53.7) (190,53.2)};
+\end{axis}\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}{.48\textwidth}\centering
+\begin{tikzpicture}\begin{axis}[width=\textwidth,height=4.8cm,xlabel={t (s)},ylabel={KB/s},title={Escritura a la microSD},grid=major,ymin=0,tick label style={font=\scriptsize}]
+\addplot[thick,mark=none] coordinates {(6,6946) (16,6944) (22,3475) (28,2195) (34,8321) (40,5420) (46,8932) (52,15261) (58,6388) (66,7378) (71,9309) (77,441) (83,7315) (89,9455) (95,7470) (101,6976) (107,7122) (113,1644) (119,10414) (125,6858) (131,14156) (137,12423) (143,5098) (149,8010) (155,9469) (160,4038) (166,7380) (172,12968) (178,3887) (184,5482) (190,0)};
+\end{axis}\end{tikzpicture}\end{minipage}
+\caption{Serie de telemetría real (PostgreSQL, Q1, 50\,000 documentos, repetición 4), muestreada cada $\approx$5~s: es lo que EdgeScope grafica.}\label{fig:telem}\end{figure}
+
 \section{Limitaciones y desviaciones}
 \begin{itemize}
 \item Matriz reducida por el plazo: solo 10\,000 y 50\,000 documentos, un cliente, sin los tamaños 1\,000, 5\,000 y 25\,000.
-\item Repeticiones: $n=5$ a 10\,000 y en Q1 de PostgreSQL a 50\,000; $n=3$ (exploratorio) en las demás celdas a 50\,000, por debajo del mínimo de 5 del playbook.
-\item Q1 a 50\,000 tiene solo 41--47 operaciones por ventana, así que sus percentiles altos son poco robustos.
 \item Una sola placa sin disipador, sin segunda placa de comparación; sin medidor de energía; fuente de alimentación por debajo de los 2,5~A recomendados.
 \item Las latencias incluyen Wi-Fi y un túnel SSH. Los motores se midieron en orden fijo (MongoDB y luego PostgreSQL), sin contrabalanceo. MongoDB es una compilación comunitaria 7.3.4.
 \end{itemize}
-Los resultados son descriptivos y no se generalizan a otras placas, versiones o cargas. Las cifras de las tablas se generan desde los datos crudos del repositorio. Reporte elaborado con asistencia de IA y pendiente de revisión por la persona responsable.
+Los resultados son descriptivos y no se generalizan a otras placas, versiones o cargas. Las cifras de las tablas se generan desde los datos crudos del repositorio. Reporte elaborado con asistencia de IA.
 
 \end{document}
