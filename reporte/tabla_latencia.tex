@@ -1,0 +1,12 @@
+\begin{tabular}{llrrrrrrr}\toprule
+Consulta & Motor & Docs & $n$ & qps (med.) & p50 ms & p95 ms (med.) & p95 IQR & p95 mín--máx\\\midrule
+Q1 & MongoDB & 10000 & 5 & 1.533 & 643 & 673 & 15 & 653--679\\
+Q1 & PostgreSQL & 10000 & 5 & 1.600 & 611 & 641 & 7 & 634--673\\
+Q1 & MongoDB & 50000 & 3 (expl.) & 0.313 & 3143 & 3173 & 7 & 3160--3174\\
+Q1 & PostgreSQL & 50000 & 5 & 0.273 & 3283 & 4640 & 371 & 3987--4753\\
+\midrule
+Q2 & MongoDB & 10000 & 5 & 5.933 & 162 & 205 & 38 & 199--271\\
+Q2 & PostgreSQL & 10000 & 5 & 7.583 & 127 & 160 & 12 & 146--186\\
+Q2 & MongoDB & 50000 & 3 (expl.) & 1.833 & 529 & 649 & 37 & 617--692\\
+Q2 & PostgreSQL & 50000 & 3 (expl.) & 2.260 & 438 & 474 & 6 & 465--478\\
+\bottomrule\end{tabular}

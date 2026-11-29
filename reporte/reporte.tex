@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage{booktabs,graphicx,geometry,hyperref,float,caption}
+\renewcommand{\figurename}{Figura}\renewcommand{\tablename}{Tabla}
+\geometry{margin=2.3cm}
+\title{EDGE-DB Performance Lab\\\large MongoDB vs.\ PostgreSQL (JSONB) en una Raspberry Pi Zero 2~W}
+\author{UPCH -- Bases de Datos en la Nube}
+\date{28 de noviembre de 2026}
+\begin{document}\maketitle
+
+\section{Objetivo y alcance}
+Caracterizar el desempeño de MongoDB 7.3.4 y PostgreSQL 17.12 (JSONB) en una Raspberry Pi Zero 2~W sin disipador (415~MiB de RAM), según las preguntas M1--M5 del playbook. Se midieron dos consultas (Q1 y Q2) con un cliente, en dos tamaños: 10\,000 y 50\,000 documentos. Los motores se instalaron uno a la vez en la misma placa; cliente, ejecutor y colector corrieron en un PC conectado por Wi-Fi.
+
+\section{Entorno experimental}
+La placa asignada para este estudio es una Raspberry Pi Zero 2~W \textbf{sin disipador}. El diseño del playbook contempla una segunda placa con disipador para comparar el efecto térmico; aquí solo se midió la placa sin disipador, por lo que el efecto de la disipación no se evaluó.
+\begin{table}[H]\centering\small
+\begin{tabular}{p{3.6cm}p{11.2cm}}\toprule
+Elemento & Descripción\\\midrule
+Placa & Raspberry Pi Zero 2~W, una unidad, sin disipador. CPU Cortex-A53 de 4 núcleos (600 MHz a 1 GHz), 415~MiB de RAM visibles, sin reloj de tiempo real.\\
+Almacenamiento & microSD ADATA Premier de 64~GB (57~GB visibles). Clase 10, UHS-I, A1, V10 según el anuncio de la tienda; no se verificó con la etiqueta de la tarjeta ni con el fabricante.\\
+Sistema & Raspberry Pi OS Lite de 64 bits (Debian 13), kernel 6.18.50. Se deshabilitaron temporizadores y servicios no esenciales (actualizaciones automáticas, bluetooth, avahi) para reducir ruido.\\
+Alimentación & Cargador Samsung de 5~V y 1,55~A (modelo declarado, leído de una foto) con su cable micro-USB original de $\approx$30~cm. Raspberry Pi recomienda 5~V y 2,5~A para este modelo, por lo que la fuente está por debajo de lo recomendado. La Zero no permite medir su entrada de 5~V, así que \texttt{throttled}=0x0 no demuestra que la alimentación sea suficiente.\\
+Red & Wi-Fi (192.168.100.16). RTT desde el PC: mediana 3~ms, p95 de 10 a 12~ms, 0 paquetes perdidos en 100 pruebas. El cable USB de datos se mantuvo desconectado.\\
+Ambiente & $\approx$21~°C declarados (temperatura exterior de la ciudad; no hubo termómetro en el cuarto).\\
+Cliente & PC con el cliente, el ejecutor y el colector; conectado a la Pi por un túnel SSH.\\\bottomrule
+\end{tabular}\caption{Hardware y condiciones del experimento (datos declarados salvo los medidos: RAM, red y sistema).}\end{table}
+
+\section{Método}
+Ventana de medición de 60~s (10\,000) y 150~s (50\,000), con reposo térmico ($\le 46$~°C) entre corridas. Se reportan mediana, rango intercuartílico (IQR) y número de repeticiones válidas ($n$); no se descartaron corridas. Las celdas con $n<5$ se marcan ``expl.'' (exploratorias).
+
+\section{Resultados}
+\begin{table}[H]\centering\small\input{tabla_latencia.tex}
+\caption{Throughput y latencia por celda (mediana de las repeticiones válidas).}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.95\textwidth]{fig_p95.pdf}
+\caption{p95 por tamaño (mediana; barras = mínimo y máximo).}\end{figure}
+\begin{table}[H]\centering\scriptsize\input{tabla_recursos.tex}
+\caption{Recursos por celda (mediana). CPU: agregado de 4 núcleos.}\end{table}
+
+\begin{table}[H]\centering\small\input{tabla_percentiles.tex}
+\caption{Distribución de latencias (ms, mediana de repeticiones) y cola relativa p95/p50.}\end{table}
+\begin{table}[H]\centering\small\input{tabla_escalado.tex}
+\caption{Escalado al pasar de 10\,000 a 50\,000 documentos (5$\times$ el volumen). Los factores son cocientes de medianas.}\end{table}
+\begin{table}[H]\centering\small\input{tabla_reposo_carga.tex}
+\caption{Condición de la placa sin disipador en reposo y bajo carga.}\end{table}
+\subsection*{Observaciones}
+\begin{itemize}
+\item \textbf{Q1 escala linealmente con el volumen.} El costo es de $\approx$61 a 66~ms por cada 1\,000 documentos en ambos motores y tamaños, y la latencia mediana se multiplica por $\approx$5 al multiplicar por 5 el volumen. Esto es lo esperable de un recorrido completo de la colección. \textbf{Q2 escala menos que linealmente}: 5$\times$ el volumen produce solo 3,0 a 3,5$\times$ de latencia, y el costo por documento baja de $\approx$13--16 a $\approx$9--11~ms.
+\item \textbf{La diferencia entre motores en Q1 a 50\,000 está en la cola.} Las medianas son parecidas (3\,143 y 3\,283~ms), pero el p99 de PostgreSQL llega a 5\,753~ms y el de MongoDB a 3\,177~ms. MongoDB es casi constante (p95/p50 de 1,01); PostgreSQL muestra variabilidad entre repeticiones (p95 de 3\,987 a 4\,753~ms).
+\item \textbf{Escritura a disco.} Q1 a 50\,000 en PostgreSQL escribió $\approx$1,1~GB por corrida en la microSD, frente a $\approx$2,5~MB en MongoDB. Sobre una microSD de clase A1, esto es un coste de desgaste y de latencia a considerar; la causa (probablemente archivos temporales) no se verificó.
+\item \textbf{Q2 es más rápida en PostgreSQL} en ambos tamaños, con más operaciones por ventana (455 frente a 356 a 10\,000) y menor p95; a 50\,000 su cola también es menor (p95/p50 de 1,08 frente a 1,23), con $n=3$.
+\item \textbf{La placa sin disipador no mostró problemas térmicos con estas cargas.} Subió de $\approx$41~°C en reposo a un máximo de 55,3~°C y conservó $\approx$30~°C de margen al límite de 85~°C, sin \textit{throttling} en ninguna de las 6\,218 muestras de telemetría. La CPU ocupó entre 23 y 33\,\% del agregado, es decir, cerca de un núcleo de cuatro; no se probó carga multinúcleo ni sostenida por más tiempo, así que este margen no es extrapolable.
+\item \textbf{La memoria es el recurso más ajustado.} La RAM disponible bajó de $\approx$270~MB en reposo a 135~MB en el peor caso (MongoDB a 10\,000, con 175 MB de mediana), sin llegar al OOM. Con 415~MiB, cualquier proceso adicional o una carga concurrente tendría poco margen.
+\end{itemize}
+\section{Respuesta a las preguntas de investigación}
+\paragraph{M1 -- tamaños y cargas estables.} Ambos motores completaron Q1 y Q2 a 10\,000 y a 50\,000 documentos, con un cliente, sin fallos, sin OOM y sin \emph{throttling}. No se probó concurrencia mayor.
+\paragraph{M2 -- latencia y throughput frente al volumen.} Al pasar de 10\,000 a 50\,000 documentos, el p95 de Q1 pasa de 673 a 3\,173~ms en MongoDB y de 641 a 4\,640~ms en PostgreSQL; el de Q2, de 205 a 649~ms y de 160 a 474~ms respectivamente.
+\paragraph{M3 -- recursos.} En Q1 a 50\,000, PostgreSQL escribió $\approx$1,1~GB por corrida frente a $\approx$2,5~MB de MongoDB, con un RSS máximo de $\approx$400~MB; esto sugiere archivos temporales (hipótesis no verificada). La memoria disponible mínima fue de 135~MB (el peor caso) y nunca hubo OOM. La CPU agregada ($\approx$23--33\%) es compatible con una consulta limitada por un solo núcleo, aunque no se midió por núcleo.
+\paragraph{M4 -- condición térmica.} Temperatura máxima de 55,3~°C (límite de 85~°C) y sin \emph{throttling}.
+\paragraph{M5 -- energía.} No evaluada: no se dispuso de medidor.
+
+\section{Interpretación}
+\begin{itemize}
+\item \textbf{Combinaciones viables:} las cuatro combinaciones motor--consulta fueron viables a 10\,000 y a 50\,000 documentos con un cliente.
+\item \textbf{Límite operativo:} Q1 a 50\,000 rinde $\approx$0,27--0,31~qps (una operación cada 3--4~s); para latencias menores a 1~s, el límite en esta placa estaría entre 10\,000 y 50\,000 documentos (no se midieron tamaños intermedios).
+\item \textbf{Recurso asociado a la degradación:} la CPU en una consulta de un solo hilo y, en PostgreSQL, la escritura a disco en Q1 a 50\,000.
+\item \textbf{Compromisos:} en Q2, PostgreSQL logra más throughput y menor p95 en ambos tamaños. En Q1 hay empate a 10\,000, y a 50\,000 MongoDB muestra una cola menor (p95 3\,173 frente a 4\,640~ms) y mucha menos escritura, con medianas parecidas.
+\end{itemize}
+Ningún motor domina en todas las métricas, por lo que no se concluye superioridad general.
+
+\section{Limitaciones y desviaciones}
+\begin{itemize}
+\item Matriz reducida por el plazo: solo 10\,000 y 50\,000 documentos, un cliente, sin los tamaños 1\,000, 5\,000 y 25\,000.
+\item Repeticiones: $n=5$ a 10\,000 y en Q1 de PostgreSQL a 50\,000; $n=3$ (exploratorio) en las demás celdas a 50\,000, por debajo del mínimo de 5 del playbook.
+\item Q1 a 50\,000 tiene solo 41--47 operaciones por ventana, así que sus percentiles altos son poco robustos.
+\item Una sola placa sin disipador, sin segunda placa de comparación; sin medidor de energía; fuente de alimentación por debajo de los 2,5~A recomendados.
+\item Las latencias incluyen Wi-Fi y un túnel SSH. Los motores se midieron en orden fijo (MongoDB y luego PostgreSQL), sin contrabalanceo. MongoDB es una compilación comunitaria 7.3.4.
+\end{itemize}
+Los resultados son descriptivos y no se generalizan a otras placas, versiones o cargas. Las cifras de las tablas se generan desde los datos crudos del repositorio. Reporte elaborado con asistencia de IA y pendiente de revisión por la persona responsable.
+
+\end{document}

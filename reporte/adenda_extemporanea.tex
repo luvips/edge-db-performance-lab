@@ -1,0 +1,33 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{booktabs,geometry,hyperref}
+\geometry{margin=2.3cm}
+\title{Adenda extemporánea: PostgreSQL a 5\,000 y 25\,000 documentos}
+\author{EDGE-DB Performance Lab}\date{29 de noviembre de 2026}
+\begin{document}\maketitle
+\section*{Alcance}
+Estas mediciones se hicieron \textbf{después de la fecha de entrega} y no forman parte del reporte entregado a tiempo. Usan el mismo protocolo final (un cliente, cooldown de 10~s y reposo térmico $\le 46$~°C), la misma placa sin disipador y solo PostgreSQL 17.12. Con $n=3$ por celda a 5\,000 y 25\,000 documentos, son \textbf{exploratorias}. MongoDB no se midió en estos tamaños.
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrrrr}\toprule
+Consulta & Docs & $n$ & qps & p50 ms & p95 ms & IQR p95 & T máx °C\\\midrule
+Q1 & 5\,000 & 3 & 3.166 & 312 & 330 & 7 & 50.5\\
+Q1 & 10\,000 & 5 & 1.600 & 611 & 641 & 7 & 52.1\\
+Q1 & 25\,000 & 3 & 0.608 & 1609 & 1653 & 3 & 53.7\\
+Q1 & 50\,000 & 5 & 0.273 & 3283 & 4640 & 371 & 55.3\\
+\midrule
+Q2 & 5\,000 & 3 & 11.100 & 89 & 118 & 2 & 48.9\\
+Q2 & 10\,000 & 5 & 7.583 & 127 & 160 & 12 & 49.9\\
+Q2 & 25\,000 & 3 & 3.992 & 247 & 279 & 2 & 51.0\\
+Q2 & 50\,000 & 3 & 2.260 & 438 & 474 & 6 & 51.5\\
+\bottomrule
+\end{tabular}
+\caption{PostgreSQL, un cliente: mediana por celda. 5\,000 y 25\,000 son entrega extemporánea ($n=3$).}\end{table}
+\section*{Qué aporta}
+\begin{itemize}
+\item \textbf{Q1 crece de forma casi proporcional al volumen} de 5\,000 a 25\,000 documentos (p50 de 312 a 1\,609~ms, unos 63~ms por cada 1\,000 documentos). Q2 crece menos que lineal.
+\item \textbf{La escritura a la microSD de Q1 salta entre 25\,000 y 50\,000 documentos:} 4,8~MB por corrida a 10\,000, 18,7~MB a 25\,000 y 1\,145~MB a 50\,000. La cola de latencia de PostgreSQL aparece junto con ese salto (p95/p50 de 1,03 a 25\,000 y de 1,41 a 50\,000). Es una asociación observada.
+\item \textbf{Temperatura:} máximos de 48,9 a 53,7~°C en las celdas nuevas, sin \textit{throttling}.
+\item \textbf{Contraste con las estimaciones por cálculo:} Q1 se estimó con errores de 2\% o menos en p50; Q2 a 5\,000 se subestimó $\approx$17\% (ver \texttt{docs/validacion\_estimaciones.md}).
+\end{itemize}
+\section*{Pendiente}
+MongoDB a 1\,000, 5\,000 y 25\,000 documentos, PostgreSQL a 1\,000 documentos, concurrencia, energía y segunda placa. Registrado en DEV-004.
+\end{document}

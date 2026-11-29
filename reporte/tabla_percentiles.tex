@@ -1,0 +1,12 @@
+\begin{tabular}{llrrrrrrr}\toprule
+Consulta & Motor & Docs & $n$ & p50 & p95 & p99 & p95/p50 & Ops/ventana\\\midrule
+Q1 & MongoDB & 10000 & 5 & 643 & 673 & 682 & 1.05 & 92\\
+Q1 & PostgreSQL & 10000 & 5 & 611 & 641 & 679 & 1.05 & 96\\
+Q1 & MongoDB & 50000 & 3 (expl.) & 3143 & 3173 & 3177 & 1.01 & 47\\
+Q1 & PostgreSQL & 50000 & 5 & 3283 & 4640 & 5753 & 1.41 & 41\\
+\midrule
+Q2 & MongoDB & 10000 & 5 & 162 & 205 & 263 & 1.27 & 356\\
+Q2 & PostgreSQL & 10000 & 5 & 127 & 160 & 206 & 1.26 & 455\\
+Q2 & MongoDB & 50000 & 3 (expl.) & 529 & 649 & 777 & 1.23 & 275\\
+Q2 & PostgreSQL & 50000 & 3 (expl.) & 438 & 474 & 486 & 1.08 & 339\\
+\bottomrule\end{tabular}
