@@ -21,3 +21,45 @@ reposo: temp=45.6 C tras 63 s (objetivo <= 46 C)
 postgresql_jsonb-Q1-25000-c1-r2-20261129T044411Z: completed  | qps=0.5999885247194743 p95=1657.148825 validaci¾n=pass
 reposo: temp=45.6 C tras 94 s (objetivo <= 46 C)
 -- 2026-11-28T22:48:30.4431005-06:00 corrida Q1 r3 (measure 120 s, cooldown 10 s) --
+postgresql_jsonb-Q1-25000-c1-r3-20261129T044833Z: completed  | qps=0.6083289001364736 p95=1651.261 validaci¾n=pass
+reposo: temp=45.6 C tras 94 s (objetivo <= 46 C)
+-- 2026-11-28T22:52:52.5111021-06:00 corrida Q2 r1 (measure 120 s, cooldown 10 s) --
+postgresql_jsonb-Q2-25000-c1-r1-20261129T045253Z: completed  | qps=3.999993790009641 p95=276.78491 validaci¾n=pass
+reposo: temp=45.1 C tras 94 s (objetivo <= 46 C)
+-- 2026-11-28T22:57:12.0472363-06:00 corrida Q2 r2 (measure 120 s, cooldown 10 s) --
+postgresql_jsonb-Q2-25000-c1-r2-20261129T045713Z: completed  | qps=3.991648238557299 p95=281.22411000000005 validaci¾n=pass
+reposo: temp=45.6 C tras 84 s (objetivo <= 46 C)
+-- 2026-11-28T23:01:21.2612051-06:00 corrida Q2 r3 (measure 120 s, cooldown 10 s) --
+postgresql_jsonb-Q2-25000-c1-r3-20261129T050122Z: completed  | qps=3.958283841591034 p95=279.05123 validaci¾n=pass
+== 2026-11-28T23:04:06.8594925-06:00 PASO 4: evidencia de la Pi y cierre ==
+BOOT_ID=5c49a318-6e32-41df-8147-89baf29a3f55
+UPTIME_DESDE=2026-11-28 18:28:48
+AHORA: temp=49.4'C throttled=0x0
+MONITOR_RESUMEN:
+muestras=289 temp_max_c=53.7 mem_available_min_kb=183688 muestras_sin_motor=0 throttled_distintos_de_0x0=[]
+sin parada por throttling
+OOM_O_KILLS:
+FIN_OOM
+CLUSTERS:
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+LOG_POSTGRES_ULTIMAS:
+2026-11-28 21:02:08.346 CST [135462] LOG:  database system is shut down
+2026-11-28 21:02:09.103 CST [135520] LOG:  starting PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-11-28 21:02:09.107 CST [135520] LOG:  listening on IPv6 address "::1", port 5432
+2026-11-28 21:02:09.107 CST [135520] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-11-28 21:02:09.114 CST [135520] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-28 21:02:09.139 CST [135523] LOG:  database system was shut down at 2026-11-28 21:02:08 CST
+2026-11-28 21:02:09.180 CST [135520] LOG:  database system is ready to accept connections
+2026-11-28 21:07:09.237 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 21:10:35.428 CST [135521] LOG:  checkpoint complete: wrote 2044 buffers (25.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=206.144 s, sync=0.017 s, total=206.192 s; sync files=322, longest=0.014 s, average=0.001 s; distan
+2026-11-28 21:37:09.246 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 21:41:19.785 CST [135521] LOG:  checkpoint complete: wrote 2389 buffers (29.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=247.336 s, sync=1.748 s, total=250.540 s; sync files=41, longest=1.555 s, average=0.043 s; distanc
+2026-11-28 22:07:10.256 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 22:10:29.701 CST [135521] LOG:  checkpoint complete: wrote 1895 buffers (23.1%); 0 WAL file(s) added, 0 removed, 3 recycled; write=198.213 s, sync=1.141 s, total=199.447 s; sync files=40, longest=1.131 s, average=0.029 s; distanc
+2026-11-28 22:42:11.404 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 22:45:55.398 CST [135521] LOG:  checkpoint complete: wrote 2231 buffers (27.2%); 0 WAL file(s) added, 0 removed, 1 recycled; write=223.854 s, sync=0.016 s, total=223.996 s; sync files=38, longest=0.015 s, average=0.001 s; distanc
+temp=temp=49.4'C throttled=throttled=0x0
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+== FIN (fallo=False). PostgreSQL queda corriendo en la Pi. Salida: C:\Users\luvia\edge-db\results\raw\pilot\B_pg_final_25000_salida.txt ==

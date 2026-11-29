@@ -1,5 +1,5 @@
 # Limites del experimento: valores PROVISIONALES para el piloto (propuestos por la IA, 2026-11-28)
-Estado: escritos en configs/experiment.json. La estudiante delego la eleccion; falta su ACEPTACION explicita. Se revisan tras el piloto. Intervencion de IA a registrar en _para_revisar/audit/.
+Estado: escritos en configs/experiment.json. La estudiante delego la eleccion; falta su ACEPTACION explicita. Se revisan tras el piloto. Intervencion de IA a registrar en auditoria/audit/.
 
 | Parametro | Valor | Fundamento |
 |---|---|---|

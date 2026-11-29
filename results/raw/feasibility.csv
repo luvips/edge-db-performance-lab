@@ -21,3 +21,4 @@ utc,phase,engine,endpoint,engine_version,documents,connect,load,q1,q2,notes
 2026-11-29T03:33:00Z,initial,postgresql_jsonb,127.0.0.1:5433,17.12 (Debian 17.12-0+deb13u1),50000,PASS,PASS,PASS,PASS,
 2026-11-29T04:05:01Z,initial,postgresql_jsonb,127.0.0.1:5433,17.12 (Debian 17.12-0+deb13u1),50000,PASS,PASS,PASS,PASS,
 2026-11-29T04:40:04Z,initial,postgresql_jsonb,127.0.0.1:5433,17.12 (Debian 17.12-0+deb13u1),25000,PASS,PASS,PASS,PASS,
+2026-11-29T05:05:16Z,initial,postgresql_jsonb,127.0.0.1:5433,17.12 (Debian 17.12-0+deb13u1),5000,PASS,PASS,PASS,PASS,

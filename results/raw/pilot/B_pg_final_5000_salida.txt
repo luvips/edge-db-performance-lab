@@ -1,0 +1,65 @@
+﻿
+== 2026-11-28T23:04:09.7225619-06:00 PASO 0: comprobaciones previas ==
+Estado de la Pi antes de empezar:
+temp=temp=46.2'C throttled=throttled=0x0 gobernador=ondemand uptime=up 4 hours, 35 minutes
+Mem:             415         192         148          51         181         222
+/dev/mmcblk0p2   57G  2.7G   52G   5% /
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+sin_mongo
+== 2026-11-28T23:04:47.9394161-06:00 PASO 1: scripts de monitor, PostgreSQL y tunel ==
+ESTADO_PI: 17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log monitor_pid=249876 temp=46.2'C
+== 2026-11-28T23:05:16.3593948-06:00 PASO 2: cargar y validar 5000 documentos (feasibility, --expect-version 17) ==
+cargados 5000, contados 5000, almacenado {'total_bytes': 4734976, 'data_bytes': 4521984, 'index_bytes': 180224}
+{'utc': '2026-11-29T05:05:16Z', 'phase': 'initial', 'engine': 'postgresql_jsonb', 'endpoint': '127.0.0.1:5433', 'engine_version': '17.12 (Debian 17.12-0+deb13u1)', 'documents': 5000, 'connect': 'PASS', 'load': 'PASS', 'q1': 'PASS', 'q2': 'PASS', 'notes': ''}
+== 2026-11-28T23:05:19.8970361-06:00 PASO 3: Q1 y Q2 x 3 repeticiones (1 cliente, size 5000, measure 60 s, cooldown 10 s, timeout 10000 ms) ==
+reposo: temp=45.1 C tras 11 s (objetivo <= 46 C)
+-- 2026-11-28T23:05:31.1011214-06:00 corrida Q1 r1 (measure 60 s, cooldown 10 s) --
+postgresql_jsonb-Q1-5000-c1-r1-20261129T050532Z: completed  | qps=3.149952524965528 p95=343.294 validaci�n=pass
+reposo: temp=45.6 C tras 63 s (objetivo <= 46 C)
+-- 2026-11-28T23:08:19.9884465-06:00 corrida Q1 r2 (measure 60 s, cooldown 10 s) --
+postgresql_jsonb-Q1-5000-c1-r2-20261129T050821Z: completed  | qps=3.183312132474531 p95=329.3199 validaci�n=pass
+reposo: temp=45.6 C tras 32 s (objetivo <= 46 C)
+-- 2026-11-28T23:10:37.3688148-06:00 corrida Q1 r3 (measure 60 s, cooldown 10 s) --
+postgresql_jsonb-Q1-5000-c1-r3-20261129T051038Z: completed  | qps=3.166478255932975 p95=330.24467500000003 validaci�n=pass
+reposo: temp=45.6 C tras 42 s (objetivo <= 46 C)
+-- 2026-11-28T23:13:05.1352103-06:00 corrida Q2 r1 (measure 60 s, cooldown 10 s) --
+postgresql_jsonb-Q2-5000-c1-r1-20261129T051306Z: completed  | qps=11.09989826943236 p95=117.94 validaci�n=pass
+reposo: temp=45.6 C tras 42 s (objetivo <= 46 C)
+-- 2026-11-28T23:15:32.6124954-06:00 corrida Q2 r2 (measure 60 s, cooldown 10 s) --
+postgresql_jsonb-Q2-5000-c1-r2-20261129T051533Z: completed  | qps=11.066618803540342 p95=115.71779500000001 validaci�n=pass
+reposo: temp=45.6 C tras 21 s (objetivo <= 46 C)
+-- 2026-11-28T23:17:39.2813896-06:00 corrida Q2 r3 (measure 60 s, cooldown 10 s) --
+postgresql_jsonb-Q2-5000-c1-r3-20261129T051740Z: completed  | qps=11.366276102475993 p95=119.86490500000002 validaci�n=pass
+== 2026-11-28T23:19:24.8096623-06:00 PASO 4: evidencia de la Pi y cierre ==
+BOOT_ID=5c49a318-6e32-41df-8147-89baf29a3f55
+UPTIME_DESDE=2026-11-28 18:28:48
+AHORA: temp=47.2'C throttled=0x0
+MONITOR_RESUMEN:
+muestras=172 temp_max_c=50.5 mem_available_min_kb=218560 muestras_sin_motor=0 throttled_distintos_de_0x0=[]
+sin parada por throttling
+OOM_O_KILLS:
+FIN_OOM
+CLUSTERS:
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+LOG_POSTGRES_ULTIMAS:
+2026-11-28 21:02:09.107 CST [135520] LOG:  listening on IPv6 address "::1", port 5432
+2026-11-28 21:02:09.107 CST [135520] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-11-28 21:02:09.114 CST [135520] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-28 21:02:09.139 CST [135523] LOG:  database system was shut down at 2026-11-28 21:02:08 CST
+2026-11-28 21:02:09.180 CST [135520] LOG:  database system is ready to accept connections
+2026-11-28 21:07:09.237 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 21:10:35.428 CST [135521] LOG:  checkpoint complete: wrote 2044 buffers (25.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=206.144 s, sync=0.017 s, total=206.192 s; sync files=322, longest=0.014 s, average=0.001 s; distan
+2026-11-28 21:37:09.246 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 21:41:19.785 CST [135521] LOG:  checkpoint complete: wrote 2389 buffers (29.2%); 0 WAL file(s) added, 0 removed, 2 recycled; write=247.336 s, sync=1.748 s, total=250.540 s; sync files=41, longest=1.555 s, average=0.043 s; distanc
+2026-11-28 22:07:10.256 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 22:10:29.701 CST [135521] LOG:  checkpoint complete: wrote 1895 buffers (23.1%); 0 WAL file(s) added, 0 removed, 3 recycled; write=198.213 s, sync=1.141 s, total=199.447 s; sync files=40, longest=1.131 s, average=0.029 s; distanc
+2026-11-28 22:42:11.404 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 22:45:55.398 CST [135521] LOG:  checkpoint complete: wrote 2231 buffers (27.2%); 0 WAL file(s) added, 0 removed, 1 recycled; write=223.854 s, sync=0.016 s, total=223.996 s; sync files=38, longest=0.015 s, average=0.001 s; distanc
+2026-11-28 23:07:11.820 CST [135521] LOG:  checkpoint starting: time
+2026-11-28 23:08:10.232 CST [135521] LOG:  checkpoint complete: wrote 583 buffers (7.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=58.371 s, sync=0.009 s, total=58.412 s; sync files=39, longest=0.009 s, average=0.001 s; distance=44
+temp=temp=47.2'C throttled=throttled=0x0
+Ver Cluster Port Status Owner    Data directory              Log file
+17  main    5432 online postgres /var/lib/postgresql/17/main /var/log/postgresql/postgresql-17-main.log
+== FIN (fallo=False). PostgreSQL queda corriendo en la Pi. Salida: C:\Users\luvia\edge-db\results\raw\pilot\B_pg_final_5000_salida.txt ==
